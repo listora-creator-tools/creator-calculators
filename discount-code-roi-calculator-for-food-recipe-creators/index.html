@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discount Code ROI Calculator for Food And Recipe Creators | Listora Creator Tools</title>
+<meta name="description" content="Free discount code roi calculator built for food and recipe creators: run the numbers behind meal-prep containers, small kitchen tools, and pantry staples before you commit. Instant results, no sign-up.">
+<link rel="canonical" href="https://listora-creator-tools.github.io/creator-calculators/discount-code-roi-calculator-for-food-recipe-creators/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.65;color:#1c2430;background:#f7f5f0}
+main{max-width:860px;margin:0 auto;padding:28px 20px 110px}h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{font-size:1.35rem;margin-top:1.6em}
+a{color:#6b3df0}.eyebrow{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:#6b3df0}
+.card{background:#fff;border:1px solid #e4ded2;border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 2px 10px rgba(30,25,10,.05)}
+label{display:block;font-weight:600;margin:14px 0 4px}input{width:100%;padding:12px;font-size:17px;border:1px solid #c9c2b2;border-radius:10px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.result{background:#f1ecff;border-radius:12px;padding:14px}.result b{display:block;font-size:1.35rem}.result span{font-size:.9rem;color:#4a4458}
+button,.btn{display:inline-block;background:#6b3df0;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.secondary,button.secondary{background:#fff;color:#6b3df0;border:2px solid #6b3df0}
+.locked li{margin:8px 0}.locked .blur{filter:blur(4px);user-select:none}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#1c2430;color:#fff;padding:12px 16px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:10}
+.sticky a{color:#fff;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.small{font-size:.92rem;color:#5a5468}footer{margin-top:40px}
+@media(max-width:560px){h1{font-size:1.6rem}main{padding:20px 16px 130px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Discount Code ROI Calculator for food and recipe creators", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://listora-creator-tools.github.io/creator-calculators/discount-code-roi-calculator-for-food-recipe-creators/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why compare against baseline orders?", "acceptedAnswer": {"@type": "Answer", "text": "Some buyers would have paid full price anyway. The code only earns credit for margin above that baseline, after the discount is given away."}}, {"@type": "Question", "name": "What lift should I assume?", "acceptedAnswer": {"@type": "Answer", "text": "Use your last comparable promotion, then test half that lift. If the code only works under the optimistic case, shorten it or reduce the discount."}}, {"@type": "Question", "name": "Does promotion time really belong here?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Filming, posting, pinning, and answering code questions are real hours. A small time cost often decides close calls honestly."}}]}]</script>
+</head>
+<body data-tool="discount">
+<main>
+<p class="eyebrow">Listora Creator Tools · Free calculator</p>
+<h1>Will this discount code earn more than it gives away?</h1>
+<p>A free discount code roi calculator for food and recipe creators working with meal-prep containers, small kitchen tools, and pantry staples. Change any number and the result updates instantly — no sign-up, nothing to install.</p>
+<section class="card" aria-label="Calculator">
+<label for="f0">Baseline orders without the code</label><input id="f0" type="number" min="0" step="1" value="110" inputmode="decimal">
+<label for="f1">Average order value (USD)</label><input id="f1" type="number" min="0" step="0.01" value="42" inputmode="decimal">
+<label for="f2">Discount offered (%)</label><input id="f2" type="number" min="0" step="0.5" value="12" inputmode="decimal">
+<label for="f3">Expected order lift from the code (%)</label><input id="f3" type="number" min="0" step="1" value="32" inputmode="decimal">
+<label for="f4">Your margin or commission rate (%)</label><input id="f4" type="number" min="0" step="0.5" value="28" inputmode="decimal">
+<label for="f5">Promotion time cost (USD)</label><input id="f5" type="number" min="0" step="1" value="45" inputmode="decimal">
+<div class="results" id="results" aria-live="polite"></div>
+<p style="margin-top:18px"><button type="button" onclick="shareResult()">Share my result</button>
+<button type="button" class="secondary" onclick="saveResult()">Save result</button></p>
+<p class="small">Sharing carries your numbers in the link, so whoever opens it sees the same scenario.</p>
+</section>
+<h2>What is the quick answer for food and recipe creators?</h2>
+<p>For food and recipe creators, a discount code only pays when extra orders outweigh the margin handed back on every sale. Enter baseline orders, average order value, discount percentage, expected order lift, your margin rate, and promotion time cost. The calculator shows code revenue, incremental margin versus doing nothing, and the lift needed to break even.</p>
+<h2>How is it calculated?</h2>
+<p>Code revenue = baseline orders × (1 + lift) × average order value × (1 − discount). Incremental margin compares margin on code revenue, minus promotion time cost, against margin on baseline revenue.</p>
+<p><strong>Worked example:</strong> With the starting numbers — 110 baseline orders at $42.00, a 12% code, and 32% order lift — revenue moves from $4,620.00 to $5,366.59. Incremental margin versus running no code is $164.05 after $45.00 of promotion time.</p>
+<h2>How should food and recipe creators use this in real life?</h2>
+<p>Picture a weeknight recipe timed honestly from chopping board to washed-up sink. That is the moment home cooks decide whether a recommendation feels honest, and it is also where the numbers in this calculator are won or lost. Run the estimate before you commit, then again with your real results afterward. One caution for this niche: ingredient substitutions and storage life decide whether viewers cook it twice.</p>
+<section class="card">
+<h2>Which pro metrics stay locked?</h2>
+<ul class="locked"><li><span class="blur">Pro metric:</span> Code length and expiry windows that protect full-price weeks</li>
+<li><span class="blur">Pro metric:</span> Segmenting codes so loyal buyers do not train everyone to wait</li>
+<li><span class="blur">Pro metric:</span> The lift a code needs at each discount depth, at a glance</li></ul>
+<p>Start with the free sample, then unlock the full systems when the numbers say you are ready.</p>
+<p><a class="btn" href="https://ajirich.gumroad.com/l/free-affiliate-hooks?utm_source=s3n_discount_food&utm_medium=calculator&utm_campaign=batch2">Get the Free Affiliate Hooks sample</a></p>
+<p class="small">Free Affiliate Hooks sample: hooks for announcing a code without training followers to wait for sales. Gumroad handles delivery by email — there is no separate form on this page.</p>
+<p>Ready for the complete toolkit? See the <a href="https://ajirich.gumroad.com/l/creatorbundle?utm_source=s3n_discount_food&utm_medium=calculator&utm_campaign=batch2">creator bundle</a> or the <a href="https://ajirich.gumroad.com/l/vaultclub?utm_source=s3n_discount_food&utm_medium=calculator&utm_campaign=batch2">AI &amp; Creator Vault Club membership</a> on Gumroad.</p>
+</section>
+<h2>Frequently asked questions</h2>
+<h3>Why compare against baseline orders?</h3><p>Some buyers would have paid full price anyway. The code only earns credit for margin above that baseline, after the discount is given away.</p>
+<h3>What lift should I assume?</h3><p>Use your last comparable promotion, then test half that lift. If the code only works under the optimistic case, shorten it or reduce the discount.</p>
+<h3>Does promotion time really belong here?</h3><p>Yes. Filming, posting, pinning, and answering code questions are real hours. A small time cost often decides close calls honestly.</p>
+<h2>Which related calculators should you try next?</h2>
+<ul>
+<li><a href="../">All Listora creator calculators</a></li>
+<li><a href="../sponsorship-rate-floor-calculator-for-food-recipe-creators/">Sponsorship Rate Floor Calculator for food and recipe creators</a></li>
+<li><a href="../bundle-pricing-margin-calculator-for-food-recipe-creators/">Bundle Pricing Margin Calculator for food and recipe creators</a></li>
+<li><a href="../discount-code-roi-calculator-for-beauty-skincare-creators/">Discount Code ROI Calculator for beauty and skincare creators</a></li>
+<li><a href="../discount-code-roi-calculator-for-fitness-creators/">Discount Code ROI Calculator for fitness creators</a></li>
+<li><a href="../discount-code-roi-calculator-for-travel-creators/">Discount Code ROI Calculator for travel creators</a></li>
+</ul>
+<footer><p class="small">Built by Listora Creator Tools for creators in the US and Canada. Estimates only, based on the numbers you enter — not a guarantee of income, sales, or platform results.</p></footer>
+</main>
+<div class="sticky"><span>Free sample first:</span><a href="https://ajirich.gumroad.com/l/free-affiliate-hooks?utm_source=s3n_discount_food&utm_medium=calculator&utm_campaign=batch2">Free Affiliate Hooks sample</a><button type="button" onclick="shareResult()">Share result</button></div>
+<script>
+const fmt$=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtN=v=>Math.round(v).toLocaleString('en-US');
+function num(id){const el=document.getElementById(id);let v=parseFloat(el.value);if(!isFinite(v)||v<0)v=0;return v;}
+function pct(id){return Math.min(100,num(id))/100;}
+function calc(){
+ const t=document.body.dataset.tool;let out=[];
+ if(t==='sponsor'){const h=num('f0'),w=num('f1'),c=num('f2'),u=pct('f3'),e=pct('f4'),b=pct('f5');
+  const base=h*w+c,floor=base*(1+u)*(1+e);
+  out=[['Production cost base',fmt$(base)],['Your rate floor',fmt$(floor)],['Suggested quote with buffer',fmt$(floor*(1+b))],['Floor per production hour',h>0?fmt$(floor/h):'$0.00']];}
+ if(t==='bundle'){const n=num('f0'),sep=num('f1'),bp=num('f2'),cost=num('f3'),fee=pct('f4'),rf=pct('f5');
+  const separate=n*sep,kept=bp*(1-fee)*(1-rf),margin=kept-n*cost;
+  out=[['Bought separately',fmt$(separate)],['Shopper discount',separate>0?((1-bp/separate)*100).toFixed(1)+'%':'0%'],['Kept revenue after fees + refunds',fmt$(kept)],['Margin per bundle',fmt$(margin)],['Margin rate',kept>0?((margin/kept)*100).toFixed(1)+'%':'0%']];}
+ if(t==='discount'){const o=num('f0'),aov=num('f1'),d=pct('f2'),lift=pct('f3'),m=pct('f4'),promo=num('f5');
+  const baseRev=o*aov,codeRev=o*(1+lift)*aov*(1-d),inc=codeRev*m-promo-baseRev*m;
+  const need=(1-d)>0?Math.max(0,(1+promo/Math.max(1,baseRev*m))/(1-d)-1):0;
+  out=[['Baseline revenue',fmt$(baseRev)],['Revenue with code',fmt$(codeRev)],['Orders with code',fmtN(o*(1+lift))],['Incremental margin vs no code',fmt$(inc)],['Order lift needed to break even',(need*100).toFixed(1)+'%']];}
+ if(t==='batching'){const v=num('f0'),s=num('f1'),td=num('f2'),f=num('f3'),w=num('f4');
+  const un=v*(s+td+f),ba=s+td+v*f,saved=un-ba;
+  out=[['Filming one at a time',fmtN(un)+' min'],['Filming in one batch',fmtN(ba)+' min'],['Time saved',fmtN(saved)+' min'],['Saving',un>0?((saved/un)*100).toFixed(1)+'%':'0%'],['Value of time saved',fmt$(saved/60*w)],['Videos per batched hour',ba>0?(v/(ba/60)).toFixed(1):'0']];}
+ document.getElementById('results').innerHTML=out.map(x=>'<div class="result"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
+ return out;
+}
+function shareResult(){
+ const params=new URLSearchParams();
+ document.querySelectorAll('input').forEach(i=>params.set(i.id,i.value));
+ const url=location.origin+location.pathname+'?'+params.toString();
+ const text=document.title+' — my numbers: '+calc().map(x=>x[0]+': '+x[1]).join(', ')+' '+url;
+ if(navigator.share){navigator.share({title:document.title,text:text,url:url}).catch(()=>{});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('Result copied — paste it anywhere to share.'));}
+}
+function saveResult(){
+ const lines=[document.title,'',...calc().map(x=>x[0]+': '+x[1]),'',location.href,'Estimates only, not a guarantee.'];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));
+ a.download='calculator-result.txt';a.click();URL.revokeObjectURL(a.href);
+}
+window.addEventListener('DOMContentLoaded',()=>{
+ const q=new URLSearchParams(location.search);
+ document.querySelectorAll('input').forEach(i=>{if(q.has(i.id))i.value=q.get(i.id);i.addEventListener('input',calc);});
+ calc();
+});
+</script>
+</body>
+</html>
