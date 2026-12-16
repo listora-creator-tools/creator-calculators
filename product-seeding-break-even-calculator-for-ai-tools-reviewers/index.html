@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product-Seeding Break-Even Calculator for Ai-Tools Reviewers | Listora Creator Tools</title>
+<meta name="description" content="Free product-seeding break-even calculator built for AI-tools reviewers: estimate the numbers behind AI video editors, caption tools, and prompt utilities before you commit time or samples. Instant results, no sign-up.">
+<link rel="canonical" href="https://listora-creator-tools.github.io/creator-calculators/product-seeding-break-even-calculator-for-ai-tools-reviewers/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.65;color:#1c2430;background:#f7f5f0}
+main{max-width:860px;margin:0 auto;padding:28px 20px 110px}h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{font-size:1.35rem;margin-top:1.6em}
+a{color:#6b3df0}.eyebrow{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:#6b3df0}
+.card{background:#fff;border:1px solid #e4ded2;border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 2px 10px rgba(30,25,10,.05)}
+label{display:block;font-weight:600;margin:14px 0 4px}input{width:100%;padding:12px;font-size:17px;border:1px solid #c9c2b2;border-radius:10px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.result{background:#f1ecff;border-radius:12px;padding:14px}.result b{display:block;font-size:1.35rem}.result span{font-size:.9rem;color:#4a4458}
+button,.btn{display:inline-block;background:#6b3df0;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.secondary,button.secondary{background:#fff;color:#6b3df0;border:2px solid #6b3df0}
+.locked li{margin:8px 0}.locked .blur{filter:blur(4px);user-select:none}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#1c2430;color:#fff;padding:12px 16px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:10}
+.sticky a{color:#fff;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.small{font-size:.92rem;color:#5a5468}footer{margin-top:40px}
+@media(max-width:560px){h1{font-size:1.6rem}main{padding:20px 16px 130px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Product-Seeding Break-Even Calculator for AI-tools reviewers", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://listora-creator-tools.github.io/creator-calculators/product-seeding-break-even-calculator-for-ai-tools-reviewers/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What belongs in the all-in cost per sample?", "acceptedAnswer": {"@type": "Answer", "text": "Include the product itself, packaging, shipping, inserts, and any platform or handling fees. Using product cost alone understates how many orders seeding must produce."}}, {"@type": "Question", "name": "What does sample conversion mean here?", "acceptedAnswer": {"@type": "Answer", "text": "It is the share of seeded samples you expect to turn into at least one order-generating post. Compare it with the required rate to see how optimistic the plan is."}}, {"@type": "Question", "name": "Can seeding be worthwhile below break-even?", "acceptedAnswer": {"@type": "Answer", "text": "Sometimes, if the content, reviews, or audience data have separate value. Name that value deliberately instead of letting it hide a losing sample program."}}]}]</script>
+</head>
+<body data-tool="seeding">
+<main>
+<p class="eyebrow">Listora Creator Tools · Free calculator</p>
+<h1>How many orders must seeded samples generate before they pay for themselves?</h1>
+<p>A free product-seeding break-even calculator for AI-tools reviewers working with AI video editors, caption tools, and prompt utilities. Change any number and the result updates instantly — no sign-up, nothing to install.</p>
+<section class="card" aria-label="Calculator">
+<label for="f0">Samples sent to creators</label><input id="f0" type="number" min="0" step="1" value="20" inputmode="decimal">
+<label for="f1">All-in cost per sample, including shipping (USD)</label><input id="f1" type="number" min="0" step="0.01" value="9" inputmode="decimal">
+<label for="f2">Product price (USD)</label><input id="f2" type="number" min="0" step="0.01" value="39" inputmode="decimal">
+<label for="f3">Commission or margin rate (%)</label><input id="f3" type="number" min="0" step="0.1" value="20" inputmode="decimal">
+<label for="f4">Expected share of samples that produce orders (%)</label><input id="f4" type="number" min="0" step="0.1" value="25" inputmode="decimal">
+<div class="results" id="results" aria-live="polite"></div>
+<p style="margin-top:18px"><button type="button" onclick="shareResult()">Share my result</button>
+<button type="button" class="secondary" onclick="saveResult()">Save result</button></p>
+<p class="small">Sharing carries your numbers in the link, so whoever opens it sees the same scenario.</p>
+</section>
+<h2>What is the quick answer for AI-tools reviewers?</h2>
+<p>For AI-tools reviewers, free samples are not free once product, packaging, and shipping are counted. Enter how many samples go out, the all-in cost of each one, product price, and your commission or margin rate. The calculator shows total seeding cost, orders needed to break even, and the sample conversion rate required.</p>
+<h2>How is it calculated?</h2>
+<p>Seeding cost = samples sent × all-in cost per sample. Orders to break even = seeding cost ÷ (product price × commission or margin rate), rounded up.</p>
+<p><strong>Worked example:</strong> With the starting numbers — 20 samples at $9.00 all-in — seeding costs $180.00. At $7.80 of commission or margin per order, the program needs 24 orders to break even, a 120.0% sample conversion rate.</p>
+<h2>How should AI-tools reviewers use this in real life?</h2>
+<p>Picture a screen-recorded workflow timed against the manual way of doing the same task. That is the moment creators testing AI workflows decide whether a recommendation feels honest, and it is also where the numbers in this calculator are won or lost. Run the estimate before you commit, then again with your real orders, refunds, and hours afterward. One caution for this niche: trial sign-ups are not the same as paid conversions, so refund and churn assumptions matter.</p>
+<section class="card">
+<h2>Which pro metrics stay locked?</h2>
+<ul class="locked"><li><span class="blur">Pro metric:</span> Which seeded creators to re-seed and which to quietly drop</li>
+<li><span class="blur">Pro metric:</span> Break-even by sample tier when creators receive different bundles</li>
+<li><span class="blur">Pro metric:</span> The follow-up window where seeded posts usually convert best</li></ul>
+<p>Start with the free sample, then unlock the full systems when the numbers say you are ready.</p>
+<p><a class="btn" href="https://ajirich.gumroad.com/l/free-profit-formulas?utm_source=s3n_seeding_aitools&utm_medium=calculator&utm_campaign=batch1">Get the Free Profit Formulas sample</a></p>
+<p class="small">Free Profit Formulas sample: simple formulas for checking whether a product push is covering its real costs. Gumroad handles delivery by email — there is no separate form on this page.</p>
+<p>Ready for the complete toolkit? See the <a href="https://ajirich.gumroad.com/l/creatorbundle?utm_source=s3n_seeding_aitools&utm_medium=calculator&utm_campaign=batch1">creator bundle</a> or the <a href="https://ajirich.gumroad.com/l/vaultclub?utm_source=s3n_seeding_aitools&utm_medium=calculator&utm_campaign=batch1">AI &amp; Creator Vault Club membership</a> on Gumroad.</p>
+</section>
+<h2>Frequently asked questions</h2>
+<h3>What belongs in the all-in cost per sample?</h3><p>Include the product itself, packaging, shipping, inserts, and any platform or handling fees. Using product cost alone understates how many orders seeding must produce.</p>
+<h3>What does sample conversion mean here?</h3><p>It is the share of seeded samples you expect to turn into at least one order-generating post. Compare it with the required rate to see how optimistic the plan is.</p>
+<h3>Can seeding be worthwhile below break-even?</h3><p>Sometimes, if the content, reviews, or audience data have separate value. Name that value deliberately instead of letting it hide a losing sample program.</p>
+<h2>Which related calculators should you try next?</h2>
+<ul>
+<li><a href="../">All Listora creator calculators</a></li>
+<li><a href="../live-selling-commission-estimator-for-ai-tools-reviewers/">Live-Selling Commission Estimator for AI-tools reviewers</a></li>
+<li><a href="../product-seeding-break-even-calculator-for-pet-product-creators/">Product-Seeding Break-Even Calculator for pet-product creators</a></li>
+<li><a href="../product-seeding-break-even-calculator-for-mom-baby-creators/">Product-Seeding Break-Even Calculator for mom and baby creators</a></li>
+<li><a href="../product-seeding-break-even-calculator-for-home-organization-creators/">Product-Seeding Break-Even Calculator for home-organization creators</a></li>
+<li><a href="../product-seeding-break-even-calculator-for-budget-find-creators/">Product-Seeding Break-Even Calculator for budget-find creators</a></li>
+</ul>
+<footer><p class="small">Built by Listora Creator Tools for creators in the US and Canada. Estimates only, based on the numbers you enter — not a guarantee of income, sales, or platform results.</p></footer>
+</main>
+<div class="sticky"><span>Free sample first:</span><a href="https://ajirich.gumroad.com/l/free-profit-formulas?utm_source=s3n_seeding_aitools&utm_medium=calculator&utm_campaign=batch1">Free Profit Formulas sample</a><button type="button" onclick="shareResult()">Share result</button></div>
+<script>
+const fmt$=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtN=v=>Math.round(v).toLocaleString('en-US');
+function num(id){const el=document.getElementById(id);let v=parseFloat(el.value);if(!isFinite(v)||v<0)v=0;return v;}
+function pct(id){return Math.min(100,num(id))/100;}
+function calc(){
+ const t=document.body.dataset.tool;let out=[];
+ if(t==='live'){const o=num('f0'),p=num('f1'),r=pct('f2'),rf=pct('f3'),h=num('f4');
+  const gross=o*p,comm=gross*r*(1-rf);
+  out=[['Gross sales',fmt$(gross)],['Commission after refunds',fmt$(comm)],['Kept orders',fmtN(o*(1-rf))],['Commission per hour',h>0?fmt$(comm/h):'$0.00']];}
+ if(t==='seeding'){const s=num('f0'),c=num('f1'),p=num('f2'),r=pct('f3'),cv=pct('f4');
+  const cost=s*c,per=p*r,need=per>0?Math.ceil(cost/per):0,proj=s*cv*per;
+  out=[['Total seeding cost',fmt$(cost)],['Commission / margin per order',fmt$(per)],['Orders to break even',fmtN(need)],['Sample conversion needed',s>0?((need/s)*100).toFixed(1)+'%':'0%'],['Projected return at your conversion',fmt$(proj)],['Projected net',fmt$(proj-cost)]];}
+ if(t==='sample'){const s=num('f0'),h=num('f1'),w=num('f2'),o=num('f3'),p=num('f4'),r=pct('f5');
+  const time=s*h*w,comm=s*o*p*r,per=p*r;
+  out=[['Time cost',fmt$(time)],['Expected commission',fmt$(comm)],['Net value',fmt$(comm-time)],['ROI on time',time>0?(((comm-time)/time)*100).toFixed(0)+'%':'0%'],['Break-even orders per video',(s>0&&per>0)?((time/s)/per).toFixed(1):'0']];}
+ if(t==='repost'){const v=num('f0'),d=pct('f1'),n=Math.floor(num('f2')),ctr=pct('f3'),per=num('f4');
+  const r=1-d;let total=0;for(let i=0;i<=n;i++)total+=v*Math.pow(r,i);
+  out=[['Projected total views',fmtN(total)],['Extra views from reposts',fmtN(total-v)],['Projected product clicks',fmtN(total*ctr)],['Estimated commission',fmt$(total/1000*per)]];}
+ document.getElementById('results').innerHTML=out.map(x=>'<div class="result"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
+ return out;
+}
+function shareResult(){
+ const params=new URLSearchParams();
+ document.querySelectorAll('input').forEach(i=>params.set(i.id,i.value));
+ const url=location.origin+location.pathname+'?'+params.toString();
+ const text=document.title+' — my numbers: '+calc().map(x=>x[0]+': '+x[1]).join(', ')+' '+url;
+ if(navigator.share){navigator.share({title:document.title,text:text,url:url}).catch(()=>{});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('Result copied — paste it anywhere to share.'));}
+}
+function saveResult(){
+ const lines=[document.title,'',...calc().map(x=>x[0]+': '+x[1]),'',location.href,'Estimates only, not a guarantee.'];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));
+ a.download='calculator-result.txt';a.click();URL.revokeObjectURL(a.href);
+}
+window.addEventListener('DOMContentLoaded',()=>{
+ const q=new URLSearchParams(location.search);
+ document.querySelectorAll('input').forEach(i=>{if(q.has(i.id))i.value=q.get(i.id);i.addEventListener('input',calc);});
+ calc();
+});
+</script>
+</body>
+</html>

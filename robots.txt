@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://listora-creator-tools.github.io/creator-calculators/sitemap.xml

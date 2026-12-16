@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live-Selling Commission Estimator for Budget-Find Creators | Listora Creator Tools</title>
+<meta name="description" content="Free live-selling commission estimator built for budget-find creators: estimate the numbers behind under-$25 home, kitchen, and everyday-carry finds before you commit time or samples. Instant results, no sign-up.">
+<link rel="canonical" href="https://listora-creator-tools.github.io/creator-calculators/live-selling-commission-estimator-for-budget-find-creators/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.65;color:#1c2430;background:#f7f5f0}
+main{max-width:860px;margin:0 auto;padding:28px 20px 110px}h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{font-size:1.35rem;margin-top:1.6em}
+a{color:#6b3df0}.eyebrow{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:#6b3df0}
+.card{background:#fff;border:1px solid #e4ded2;border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 2px 10px rgba(30,25,10,.05)}
+label{display:block;font-weight:600;margin:14px 0 4px}input{width:100%;padding:12px;font-size:17px;border:1px solid #c9c2b2;border-radius:10px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.result{background:#f1ecff;border-radius:12px;padding:14px}.result b{display:block;font-size:1.35rem}.result span{font-size:.9rem;color:#4a4458}
+button,.btn{display:inline-block;background:#6b3df0;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.secondary,button.secondary{background:#fff;color:#6b3df0;border:2px solid #6b3df0}
+.locked li{margin:8px 0}.locked .blur{filter:blur(4px);user-select:none}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#1c2430;color:#fff;padding:12px 16px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:10}
+.sticky a{color:#fff;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.small{font-size:.92rem;color:#5a5468}footer{margin-top:40px}
+@media(max-width:560px){h1{font-size:1.6rem}main{padding:20px 16px 130px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Live-Selling Commission Estimator for budget-find creators", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://listora-creator-tools.github.io/creator-calculators/live-selling-commission-estimator-for-budget-find-creators/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why subtract refunds from live-selling commission?", "acceptedAnswer": {"@type": "Answer", "text": "Refunded or cancelled orders usually do not stay commissionable. Using a realistic refund rate keeps a busy live session from looking more profitable than the payout that actually arrives."}}, {"@type": "Question", "name": "What counts in total hours?", "acceptedAnswer": {"@type": "Answer", "text": "Count product prep, setup, the live itself, answering follow-up comments, and clipping highlights. Leaving prep out is the fastest way to overstate commission per hour."}}, {"@type": "Question", "name": "Is this a guarantee of live-selling income?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a planning estimate based on the numbers you enter. Traffic, trust, price, stock, and platform rules can move the real result in either direction."}}]}]</script>
+</head>
+<body data-tool="live">
+<main>
+<p class="eyebrow">Listora Creator Tools · Free calculator</p>
+<h1>How much commission could one live-selling session actually leave you?</h1>
+<p>A free live-selling commission estimator for budget-find creators working with under-$25 home, kitchen, and everyday-carry finds. Change any number and the result updates instantly — no sign-up, nothing to install.</p>
+<section class="card" aria-label="Calculator">
+<label for="f0">Orders placed during the live session</label><input id="f0" type="number" min="0" step="1" value="90" inputmode="decimal">
+<label for="f1">Average product price (USD)</label><input id="f1" type="number" min="0" step="0.01" value="14.99" inputmode="decimal">
+<label for="f2">Commission rate (%)</label><input id="f2" type="number" min="0" step="0.1" value="10" inputmode="decimal">
+<label for="f3">Expected refund / cancellation rate (%)</label><input id="f3" type="number" min="0" step="0.1" value="9" inputmode="decimal">
+<label for="f4">Total hours spent (prep + live + follow-up)</label><input id="f4" type="number" min="0" step="0.25" value="2" inputmode="decimal">
+<div class="results" id="results" aria-live="polite"></div>
+<p style="margin-top:18px"><button type="button" onclick="shareResult()">Share my result</button>
+<button type="button" class="secondary" onclick="saveResult()">Save result</button></p>
+<p class="small">Sharing carries your numbers in the link, so whoever opens it sees the same scenario.</p>
+</section>
+<h2>What is the quick answer for budget-find creators?</h2>
+<p>For budget-find creators, one live session is only worth repeating when kept orders, not headline orders, cover the hours behind the stream. Enter orders, average price, commission rate, expected refunds, and total time. The estimator shows gross sales, commission after refunds, kept orders, and commission per hour before you schedule another live.</p>
+<h2>How is it calculated?</h2>
+<p>Estimated commission = orders × average price × commission rate × (1 − refund rate). Commission per hour divides that result by your total prep, live, and follow-up time.</p>
+<p><strong>Worked example:</strong> With the starting numbers — 90 orders at $14.99, a 10% commission rate, and 9% refunds — gross sales are $1,349.10 and estimated commission after refunds is $122.77, or $61.38 per hour across 2 hours.</p>
+<h2>How should budget-find creators use this in real life?</h2>
+<p>Picture a quick side-by-side test showing what a low-priced find can and cannot do. That is the moment deal hunters decide whether a recommendation feels honest, and it is also where the numbers in this calculator are won or lost. Run the estimate before you commit, then again with your real orders, refunds, and hours afterward. One caution for this niche: low prices can mean thinner margins, faster stock-outs, and more impulse returns.</p>
+<section class="card">
+<h2>Which pro metrics stay locked?</h2>
+<ul class="locked"><li><span class="blur">Pro metric:</span> Best product order for a 60-minute live run-of-show</li>
+<li><span class="blur">Pro metric:</span> Refund-adjusted commission by product, not just by session</li>
+<li><span class="blur">Pro metric:</span> The viewer-to-order rate you need before extending a live</li></ul>
+<p>Start with the free sample, then unlock the full systems when the numbers say you are ready.</p>
+<p><a class="btn" href="https://ajirich.gumroad.com/l/free-affiliate-hooks?utm_source=s3n_live_budget&utm_medium=calculator&utm_campaign=batch1">Get the Free Affiliate Hooks sample</a></p>
+<p class="small">Free Affiliate Hooks sample: hooks you can adapt for live demos, pinned comments, and product transitions. Gumroad handles delivery by email — there is no separate form on this page.</p>
+<p>Ready for the complete toolkit? See the <a href="https://ajirich.gumroad.com/l/creatorbundle?utm_source=s3n_live_budget&utm_medium=calculator&utm_campaign=batch1">creator bundle</a> or the <a href="https://ajirich.gumroad.com/l/vaultclub?utm_source=s3n_live_budget&utm_medium=calculator&utm_campaign=batch1">AI &amp; Creator Vault Club membership</a> on Gumroad.</p>
+</section>
+<h2>Frequently asked questions</h2>
+<h3>Why subtract refunds from live-selling commission?</h3><p>Refunded or cancelled orders usually do not stay commissionable. Using a realistic refund rate keeps a busy live session from looking more profitable than the payout that actually arrives.</p>
+<h3>What counts in total hours?</h3><p>Count product prep, setup, the live itself, answering follow-up comments, and clipping highlights. Leaving prep out is the fastest way to overstate commission per hour.</p>
+<h3>Is this a guarantee of live-selling income?</h3><p>No. It is a planning estimate based on the numbers you enter. Traffic, trust, price, stock, and platform rules can move the real result in either direction.</p>
+<h2>Which related calculators should you try next?</h2>
+<ul>
+<li><a href="../">All Listora creator calculators</a></li>
+<li><a href="../live-selling-commission-estimator-for-pet-product-creators/">Live-Selling Commission Estimator for pet-product creators</a></li>
+<li><a href="../live-selling-commission-estimator-for-mom-baby-creators/">Live-Selling Commission Estimator for mom and baby creators</a></li>
+<li><a href="../live-selling-commission-estimator-for-home-organization-creators/">Live-Selling Commission Estimator for home-organization creators</a></li>
+<li><a href="../live-selling-commission-estimator-for-ai-tools-reviewers/">Live-Selling Commission Estimator for AI-tools reviewers</a></li>
+<li><a href="../product-seeding-break-even-calculator-for-budget-find-creators/">Product-Seeding Break-Even Calculator for budget-find creators</a></li>
+</ul>
+<footer><p class="small">Built by Listora Creator Tools for creators in the US and Canada. Estimates only, based on the numbers you enter — not a guarantee of income, sales, or platform results.</p></footer>
+</main>
+<div class="sticky"><span>Free sample first:</span><a href="https://ajirich.gumroad.com/l/free-affiliate-hooks?utm_source=s3n_live_budget&utm_medium=calculator&utm_campaign=batch1">Free Affiliate Hooks sample</a><button type="button" onclick="shareResult()">Share result</button></div>
+<script>
+const fmt$=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtN=v=>Math.round(v).toLocaleString('en-US');
+function num(id){const el=document.getElementById(id);let v=parseFloat(el.value);if(!isFinite(v)||v<0)v=0;return v;}
+function pct(id){return Math.min(100,num(id))/100;}
+function calc(){
+ const t=document.body.dataset.tool;let out=[];
+ if(t==='live'){const o=num('f0'),p=num('f1'),r=pct('f2'),rf=pct('f3'),h=num('f4');
+  const gross=o*p,comm=gross*r*(1-rf);
+  out=[['Gross sales',fmt$(gross)],['Commission after refunds',fmt$(comm)],['Kept orders',fmtN(o*(1-rf))],['Commission per hour',h>0?fmt$(comm/h):'$0.00']];}
+ if(t==='seeding'){const s=num('f0'),c=num('f1'),p=num('f2'),r=pct('f3'),cv=pct('f4');
+  const cost=s*c,per=p*r,need=per>0?Math.ceil(cost/per):0,proj=s*cv*per;
+  out=[['Total seeding cost',fmt$(cost)],['Commission / margin per order',fmt$(per)],['Orders to break even',fmtN(need)],['Sample conversion needed',s>0?((need/s)*100).toFixed(1)+'%':'0%'],['Projected return at your conversion',fmt$(proj)],['Projected net',fmt$(proj-cost)]];}
+ if(t==='sample'){const s=num('f0'),h=num('f1'),w=num('f2'),o=num('f3'),p=num('f4'),r=pct('f5');
+  const time=s*h*w,comm=s*o*p*r,per=p*r;
+  out=[['Time cost',fmt$(time)],['Expected commission',fmt$(comm)],['Net value',fmt$(comm-time)],['ROI on time',time>0?(((comm-time)/time)*100).toFixed(0)+'%':'0%'],['Break-even orders per video',(s>0&&per>0)?((time/s)/per).toFixed(1):'0']];}
+ if(t==='repost'){const v=num('f0'),d=pct('f1'),n=Math.floor(num('f2')),ctr=pct('f3'),per=num('f4');
+  const r=1-d;let total=0;for(let i=0;i<=n;i++)total+=v*Math.pow(r,i);
+  out=[['Projected total views',fmtN(total)],['Extra views from reposts',fmtN(total-v)],['Projected product clicks',fmtN(total*ctr)],['Estimated commission',fmt$(total/1000*per)]];}
+ document.getElementById('results').innerHTML=out.map(x=>'<div class="result"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
+ return out;
+}
+function shareResult(){
+ const params=new URLSearchParams();
+ document.querySelectorAll('input').forEach(i=>params.set(i.id,i.value));
+ const url=location.origin+location.pathname+'?'+params.toString();
+ const text=document.title+' — my numbers: '+calc().map(x=>x[0]+': '+x[1]).join(', ')+' '+url;
+ if(navigator.share){navigator.share({title:document.title,text:text,url:url}).catch(()=>{});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('Result copied — paste it anywhere to share.'));}
+}
+function saveResult(){
+ const lines=[document.title,'',...calc().map(x=>x[0]+': '+x[1]),'',location.href,'Estimates only, not a guarantee.'];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));
+ a.download='calculator-result.txt';a.click();URL.revokeObjectURL(a.href);
+}
+window.addEventListener('DOMContentLoaded',()=>{
+ const q=new URLSearchParams(location.search);
+ document.querySelectorAll('input').forEach(i=>{if(q.has(i.id))i.value=q.get(i.id);i.addEventListener('input',calc);});
+ calc();
+});
+</script>
+</body>
+</html>
