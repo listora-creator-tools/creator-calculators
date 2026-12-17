@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Return Rate Profit Estimator for Book Creators | Listora Creator Tools</title>
+<meta name="description" content="Free return rate profit estimator built for book creators: run the numbers behind annotated editions, reading journals, book lights, and shelf accessories before you commit. Instant results, no sign-up.">
+<link rel="canonical" href="https://listora-creator-tools.github.io/creator-calculators/return-rate-profit-estimator-for-book-creators/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.65;color:#1c2430;background:#f7f5f0}
+main{max-width:860px;margin:0 auto;padding:28px 20px 110px}h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{font-size:1.35rem;margin-top:1.6em}
+a{color:#6b3df0}.eyebrow{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:#6b3df0}
+.card{background:#fff;border:1px solid #e4ded2;border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 2px 10px rgba(30,25,10,.05)}
+label{display:block;font-weight:600;margin:14px 0 4px}input{width:100%;padding:12px;font-size:17px;border:1px solid #c9c2b2;border-radius:10px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.result{background:#f1ecff;border-radius:12px;padding:14px}.result b{display:block;font-size:1.35rem}.result span{font-size:.9rem;color:#4a4458}
+button,.btn{display:inline-block;background:#6b3df0;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.secondary,button.secondary{background:#fff;color:#6b3df0;border:2px solid #6b3df0}
+.locked li{margin:8px 0}.locked .blur{filter:blur(4px);user-select:none}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#1c2430;color:#fff;padding:12px 16px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:10}
+.sticky a{color:#fff;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.small{font-size:.92rem;color:#5a5468}footer{margin-top:40px}
+@media(max-width:560px){h1{font-size:1.6rem}main{padding:20px 16px 130px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Return Rate Profit Estimator for book creators", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://listora-creator-tools.github.io/creator-calculators/return-rate-profit-estimator-for-book-creators/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why count product cost on returned orders?", "acceptedAnswer": {"@type": "Answer", "text": "A returned item is rarely resold at full value, and some never come back. Counting the full cost is the conservative view; add back resale value only if you actually resell returns."}}, {"@type": "Question", "name": "What return rate should I plan with?", "acceptedAnswer": {"@type": "Answer", "text": "Use your last 90 days if you have them. New products should be modeled at a rate a few points worse than the category feels, then updated with real data."}}, {"@type": "Question", "name": "How do I read the break-even return rate?", "acceptedAnswer": {"@type": "Answer", "text": "It is your safety margin. If break-even is 22% and you run at 8%, returns can nearly triple before the product loses money. If the gap is thin, price or cost needs work."}}]}]</script>
+</head>
+<body data-tool="returnrate">
+<main>
+<p class="eyebrow">Listora Creator Tools · Free calculator</p>
+<h1>At what return rate does this product stop being profitable?</h1>
+<p>A free return rate profit estimator for book creators working with annotated editions, reading journals, book lights, and shelf accessories. Change any number and the result updates instantly — no sign-up, nothing to install.</p>
+<section class="card" aria-label="Calculator">
+<label for="f0">Orders per month</label><input id="f0" type="number" min="0" step="1" value="220" inputmode="decimal">
+<label for="f1">Average order value (USD)</label><input id="f1" type="number" min="0" step="0.01" value="26" inputmode="decimal">
+<label for="f2">Cost per order, product + shipping (USD)</label><input id="f2" type="number" min="0" step="0.01" value="9" inputmode="decimal">
+<label for="f3">Return rate (%)</label><input id="f3" type="number" min="0" step="0.5" value="5" inputmode="decimal">
+<label for="f4">Return shipping + handling cost per return (USD)</label><input id="f4" type="number" min="0" step="0.01" value="6" inputmode="decimal">
+<label for="f5">Platform and payment fees (%)</label><input id="f5" type="number" min="0" step="0.1" value="8" inputmode="decimal">
+<div class="results" id="results" aria-live="polite"></div>
+<p style="margin-top:18px"><button type="button" onclick="shareResult()">Share my result</button>
+<button type="button" class="secondary" onclick="saveResult()">Save result</button></p>
+<p class="small">Sharing carries your numbers in the link, so whoever opens it sees the same scenario.</p>
+</section>
+<h2>What is the quick answer for book creators?</h2>
+<p>For book creators, returns quietly decide whether a product line stays profitable. Enter monthly orders, average order value, cost per order, return rate, handling cost per return, and platform fees. The calculator estimates kept orders, returns, net profit after return costs, profit per order, and the return rate where profit reaches zero.</p>
+<h2>How is it calculated?</h2>
+<p>Kept revenue = orders × (1 − return rate) × order value × (1 − fees). Net profit subtracts cost per order on every order shipped, plus return handling on each return. The break-even return rate is where that profit reaches exactly zero.</p>
+<p><strong>Worked example:</strong> With the starting numbers — 220 orders at $26.00 and 5% return rate — about 11 orders come back. Kept revenue after 8% fees is $4,999.28, and net profit after product, shipping, and return handling costs is $2,953.28. Profit reaches zero at a 49.9% return rate.</p>
+<h2>How should book creators use this in real life?</h2>
+<p>Picture a reading vlog or a shelf tour where a finished book earns an honest, specific verdict. That is the moment readers building their next reading list decide whether a recommendation feels honest, and it is also where the numbers in this calculator are won or lost. Run the estimate before you commit, then again with your real results afterward. One caution for this niche: spoiler-free honesty matters more than hype, and edition or format confusion drives avoidable returns.</p>
+<section class="card">
+<h2>Which pro metrics stay locked?</h2>
+<ul class="locked"><li><span class="blur">Pro metric:</span> Return-reason tracking that separates fixable from unavoidable returns</li>
+<li><span class="blur">Pro metric:</span> The product-page details that cut returns before checkout</li>
+<li><span class="blur">Pro metric:</span> When a generous returns policy pays for itself in conversion</li></ul>
+<p>Start with the free sample, then unlock the full systems when the numbers say you are ready.</p>
+<p><a class="btn" href="https://ajirich.gumroad.com/l/free-gumroad-profit-formulas?utm_source=s3n_returnrate_book&utm_medium=calculator&utm_campaign=batch3">Get the Free Profit Formulas sample</a></p>
+<p class="small">Free Profit Formulas sample: simple formulas for pricing with refunds and returns already counted. Gumroad handles delivery by email — there is no separate form on this page.</p>
+<p>Ready for the complete toolkit? See the <a href="https://ajirich.gumroad.com/l/ai-creator-business-bundle?utm_source=s3n_returnrate_book&utm_medium=calculator&utm_campaign=batch3">creator bundle</a> or the <a href="https://ajirich.gumroad.com/l/ai-creator-vault-club?utm_source=s3n_returnrate_book&utm_medium=calculator&utm_campaign=batch3">AI &amp; Creator Vault Club membership</a> on Gumroad.</p>
+</section>
+<h2>Frequently asked questions</h2>
+<h3>Why count product cost on returned orders?</h3><p>A returned item is rarely resold at full value, and some never come back. Counting the full cost is the conservative view; add back resale value only if you actually resell returns.</p>
+<h3>What return rate should I plan with?</h3><p>Use your last 90 days if you have them. New products should be modeled at a rate a few points worse than the category feels, then updated with real data.</p>
+<h3>How do I read the break-even return rate?</h3><p>It is your safety margin. If break-even is 22% and you run at 8%, returns can nearly triple before the product loses money. If the gap is thin, price or cost needs work.</p>
+<h2>Which related calculators should you try next?</h2>
+<ul>
+<li><a href="../">All Listora creator calculators</a></li>
+<li><a href="../shop-tab-conversion-estimator-for-book-creators/">Shop Tab Conversion Estimator for book creators</a></li>
+<li><a href="../bundle-attach-rate-estimator-for-book-creators/">Bundle Attach Rate Estimator for book creators</a></li>
+<li><a href="../comment-to-dm-lead-estimator-for-book-creators/">Comment-to-DM Lead Estimator for book creators</a></li>
+<li><a href="../return-rate-profit-estimator-for-gaming-creators/">Return Rate Profit Estimator for gaming creators</a></li>
+<li><a href="../return-rate-profit-estimator-for-diy-craft-creators/">Return Rate Profit Estimator for DIY and craft creators</a></li>
+</ul>
+<footer><p class="small">Built by Listora Creator Tools for creators in the US and Canada. Estimates only, based on the numbers you enter — not a guarantee of income, sales, or platform results.</p></footer>
+</main>
+<div class="sticky"><span>Free sample first:</span><a href="https://ajirich.gumroad.com/l/free-gumroad-profit-formulas?utm_source=s3n_returnrate_book&utm_medium=calculator&utm_campaign=batch3">Free Profit Formulas sample</a><button type="button" onclick="shareResult()">Share result</button></div>
+<script>
+const fmt$=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtN=v=>Math.round(v).toLocaleString('en-US');
+function num(id){const el=document.getElementById(id);let v=parseFloat(el.value);if(!isFinite(v)||v<0)v=0;return v;}
+function pct(id){return Math.min(100,num(id))/100;}
+function calc(){
+ const t=document.body.dataset.tool;let out=[];
+ if(t==='shoptab'){const v=num('f0'),tap=pct('f1'),co=pct('f2'),aov=num('f3'),m=pct('f4');
+  const taps=v*tap,orders=taps*co,sales=orders*aov,earn=sales*m;
+  out=[['Product taps',fmtN(taps)],['Estimated orders',fmtN(orders)],['Gross sales',fmt$(sales)],['Estimated earnings',fmt$(earn)],['Earnings per 1,000 visits',v>0?fmt$(earn/v*1000):'$0.00'],['Visit-to-order conversion',v>0?((orders/v)*100).toFixed(2)+'%':'0%']];}
+ if(t==='attach'){const o=num('f0'),ar=pct('f1'),price=num('f2'),cost=num('f3'),fee=pct('f4'),rf=pct('f5');
+  const attached=o*ar,kept=attached*price*(1-fee)*(1-rf),margin=kept-attached*cost;
+  out=[['Orders with add-on attached',fmtN(attached)],['Gross add-on revenue',fmt$(attached*price)],['Kept revenue after fees + refunds',fmt$(kept)],['Incremental margin',fmt$(margin)],['Margin per base order',o>0?fmt$(margin/o):'$0.00'],['Margin per attached order',attached>0?fmt$(margin/attached):'$0.00']];}
+ if(t==='commentdm'){const c=num('f0'),intent=pct('f1'),reply=pct('f2'),click=pct('f3'),ord=pct('f4'),aov=num('f5'),m=pct('f6');
+  const ic=c*intent,dms=ic*reply,clicks=dms*click,orders=clicks*ord,earn=orders*aov*m;
+  out=[['Buying-intent comments',fmtN(ic)],['DM conversations',fmtN(dms)],['Link clicks',fmtN(clicks)],['Estimated orders',fmtN(orders)],['Estimated earnings',fmt$(earn)],['Earnings per 100 comments',c>0?fmt$(earn/c*100):'$0.00']];}
+ if(t==='returnrate'){const o=num('f0'),aov=num('f1'),cost=num('f2'),rr=pct('f3'),hand=num('f4'),fee=pct('f5');
+  const returns=o*rr,keptOrders=o-returns,keptRev=keptOrders*aov*(1-fee);
+  const profit=keptRev-o*cost-returns*hand;
+  const denom=aov*(1-fee)+hand;
+  const be=denom>0?Math.max(0,Math.min(1,(aov*(1-fee)-cost)/denom)):0;
+  out=[['Kept orders',fmtN(keptOrders)],['Returns',fmtN(returns)],['Kept revenue after fees',fmt$(keptRev)],['Net profit after return costs',fmt$(profit)],['Profit per order',o>0?fmt$(profit/o):'$0.00'],['Break-even return rate',(be*100).toFixed(1)+'%']];}
+ document.getElementById('results').innerHTML=out.map(x=>'<div class="result"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
+ return out;
+}
+function shareResult(){
+ const params=new URLSearchParams();
+ document.querySelectorAll('input').forEach(i=>params.set(i.id,i.value));
+ const url=location.origin+location.pathname+'?'+params.toString();
+ const text=document.title+' — my numbers: '+calc().map(x=>x[0]+': '+x[1]).join(', ')+' '+url;
+ if(navigator.share){navigator.share({title:document.title,text:text,url:url}).catch(()=>{});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('Result copied — paste it anywhere to share.'));}
+}
+function saveResult(){
+ const lines=[document.title,'',...calc().map(x=>x[0]+': '+x[1]),'',location.href,'Estimates only, not a guarantee.'];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));
+ a.download='calculator-result.txt';a.click();URL.revokeObjectURL(a.href);
+}
+window.addEventListener('DOMContentLoaded',()=>{
+ const q=new URLSearchParams(location.search);
+ document.querySelectorAll('input').forEach(i=>{if(q.has(i.id))i.value=q.get(i.id);i.addEventListener('input',calc);});
+ calc();
+});
+</script>
+</body>
+</html>
