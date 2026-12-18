@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cohort Launch Seat Fill Estimator for Membership Creators | Listora Creator Tools</title>
+<meta name="description" content="Free cohort launch seat fill estimator built for membership creators: run the numbers behind membership tiers, bonus content, live sessions, and resource libraries before you commit. Instant results, no sign-up.">
+<link rel="canonical" href="https://listora-creator-tools.github.io/creator-calculators/cohort-launch-seat-fill-estimator-for-membership-creators/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.65;color:#1c2430;background:#f7f5f0}
+main{max-width:860px;margin:0 auto;padding:28px 20px 110px}h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{font-size:1.35rem;margin-top:1.6em}
+a{color:#6b3df0}.eyebrow{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:#6b3df0}
+.card{background:#fff;border:1px solid #e4ded2;border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 2px 10px rgba(30,25,10,.05)}
+label{display:block;font-weight:600;margin:14px 0 4px}input{width:100%;padding:12px;font-size:17px;border:1px solid #c9c2b2;border-radius:10px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.result{background:#f1ecff;border-radius:12px;padding:14px}.result b{display:block;font-size:1.35rem}.result span{font-size:.9rem;color:#4a4458}
+button,.btn{display:inline-block;background:#6b3df0;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.secondary,button.secondary{background:#fff;color:#6b3df0;border:2px solid #6b3df0}
+.locked li{margin:8px 0}.locked .blur{filter:blur(4px);user-select:none}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#1c2430;color:#fff;padding:12px 16px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:10}
+.sticky a{color:#fff;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.small{font-size:.92rem;color:#5a5468}footer{margin-top:40px}
+@media(max-width:560px){h1{font-size:1.6rem}main{padding:20px 16px 130px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cohort Launch Seat Fill Estimator for membership creators", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://listora-creator-tools.github.io/creator-calculators/cohort-launch-seat-fill-estimator-for-membership-creators/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What click rate should I assume?", "acceptedAnswer": {"@type": "Answer", "text": "Use clicks divided by reach from a recent comparable announcement. A waitlist usually clicks at a higher rate than a cold audience, so model them separately if you can."}}, {"@type": "Question", "name": "What if demand is higher than seats?", "acceptedAnswer": {"@type": "Answer", "text": "Seats filled stops at your cap. Extra demand is a waitlist for the next cohort, which is useful information for pricing and scheduling, not revenue today."}}, {"@type": "Question", "name": "Why track fill rate instead of revenue alone?", "acceptedAnswer": {"@type": "Answer", "text": "Fill rate tells you whether the cohort size fits your audience. A half-full large cohort and a sold-out small one can earn similar revenue with very different support loads."}}]}]</script>
+</head>
+<body data-tool="cohort">
+<main>
+<p class="eyebrow">Listora Creator Tools · Free calculator</p>
+<h1>Will your cohort fill its seats from the audience you already reach?</h1>
+<p>A free cohort launch seat fill estimator for membership creators working with membership tiers, bonus content, live sessions, and resource libraries. Change any number and the result updates instantly — no sign-up, nothing to install.</p>
+<section class="card" aria-label="Calculator">
+<label for="f0">Interested people reached (waitlist + audience)</label><input id="f0" type="number" min="0" step="1" value="5200" inputmode="decimal">
+<label for="f1">Seats available in the cohort</label><input id="f1" type="number" min="0" step="1" value="50" inputmode="decimal">
+<label for="f2">Program page click rate (% reached)</label><input id="f2" type="number" min="0" step="0.1" value="16" inputmode="decimal">
+<label for="f3">Enrollment conversion (% of page visits)</label><input id="f3" type="number" min="0" step="0.1" value="6" inputmode="decimal">
+<label for="f4">Program price (USD)</label><input id="f4" type="number" min="0" step="0.01" value="229" inputmode="decimal">
+<label for="f5">Platform and payment fees (%)</label><input id="f5" type="number" min="0" step="0.1" value="10" inputmode="decimal">
+<div class="results" id="results" aria-live="polite"></div>
+<p style="margin-top:18px"><button type="button" onclick="shareResult()">Share my result</button>
+<button type="button" class="secondary" onclick="saveResult()">Save result</button></p>
+<p class="small">Sharing carries your numbers in the link, so whoever opens it sees the same scenario.</p>
+</section>
+<h2>What is the quick answer for membership creators?</h2>
+<p>For membership creators, filling a cohort depends on waitlist size, page clicks, enrollment conversion, and the seat cap you set. Enter interested people, seats available, click rate, enrollment conversion, program price, and platform fees. The calculator estimates page visits, enrollment demand, seats filled, fill rate, seats remaining, and net revenue after fees.</p>
+<h2>How is it calculated?</h2>
+<p>Program page visits = people reached × click rate. Enrollment demand = page visits × enrollment conversion. Seats filled is the smaller of demand and seats available, so the seat cap is never exceeded. Gross revenue = seats filled × price, and net revenue applies platform fees. Fill rate = seats filled ÷ seats available.</p>
+<p><strong>Worked example:</strong> With the starting numbers — 5,200 people reached, a 16% page click rate, and 6% enrollment conversion — you get about 832 page visits and demand for 50 seats. That fills 50 of 50 seats (99.8%), for $11,431.68 gross and $10,288.51 net after 10% fees.</p>
+<h2>How should membership creators use this in real life?</h2>
+<p>Picture a member-only post preview shows the depth, voice, and usefulness of the paid tier. That is the moment subscribers deciding whether the next month is worth renewing decide whether an offer feels honest, and it is also where the numbers in this calculator are won or lost. Run the estimate before you commit, then again with your real results afterward. One caution for this niche: publishing cadence, tier differences, and cancellation terms must be clear before checkout.</p>
+<section class="card">
+<h2>Which pro metrics stay locked?</h2>
+<ul class="locked"><li><span class="blur">Pro metric:</span> Waitlist warming that lifts program page clicks before doors open</li>
+<li><span class="blur">Pro metric:</span> The program-page sections that carry enrollment conversion</li>
+<li><span class="blur">Pro metric:</span> Deadline and seat-count messaging that stays honest</li></ul>
+<p>Start with the free sample, then unlock the full systems when the numbers say you are ready.</p>
+<p><a class="btn" href="https://ajirich.gumroad.com/l/free-affiliate-hook-bank?utm_source=s3n_cohort_membership&utm_medium=calculator&utm_campaign=batch5">Get the Free Affiliate Hooks sample</a></p>
+<p class="small">Free Affiliate Hooks sample: hooks that give your cohort announcement a reason to be clicked. Gumroad handles delivery by email — there is no separate form on this page.</p>
+<p>Ready for the complete toolkit? See the <a href="https://ajirich.gumroad.com/l/ai-creator-business-bundle?utm_source=s3n_cohort_membership&utm_medium=calculator&utm_campaign=batch5">creator bundle</a> or the <a href="https://ajirich.gumroad.com/l/ai-creator-vault-club?utm_source=s3n_cohort_membership&utm_medium=calculator&utm_campaign=batch5">AI &amp; Creator Vault Club membership</a> on Gumroad.</p>
+</section>
+<h2>Frequently asked questions</h2>
+<h3>What click rate should I assume?</h3><p>Use clicks divided by reach from a recent comparable announcement. A waitlist usually clicks at a higher rate than a cold audience, so model them separately if you can.</p>
+<h3>What if demand is higher than seats?</h3><p>Seats filled stops at your cap. Extra demand is a waitlist for the next cohort, which is useful information for pricing and scheduling, not revenue today.</p>
+<h3>Why track fill rate instead of revenue alone?</h3><p>Fill rate tells you whether the cohort size fits your audience. A half-full large cohort and a sold-out small one can earn similar revenue with very different support loads.</p>
+<h2>Which related calculators should you try next?</h2>
+<ul>
+<li><a href="../">All Listora creator calculators</a></li>
+<li><a href="../membership-churn-revenue-estimator-for-membership-creators/">Membership Churn Revenue Estimator for membership creators</a></li>
+<li><a href="../cohort-launch-seat-fill-estimator-for-podcasters/">Cohort Launch Seat Fill Estimator for podcasters</a></li>
+<li><a href="../cohort-launch-seat-fill-estimator-for-online-coaches/">Cohort Launch Seat Fill Estimator for online coaches</a></li>
+<li><a href="../cohort-launch-seat-fill-estimator-for-community-builders/">Cohort Launch Seat Fill Estimator for community builders</a></li>
+<li><a href="../cohort-launch-seat-fill-estimator-for-youtube-educators/">Cohort Launch Seat Fill Estimator for YouTube educators</a></li>
+</ul>
+<footer><p class="small">Built by Listora Creator Tools for creators in the US and Canada. Estimates only, based on the numbers you enter — not a guarantee of income, sales, or platform results.</p></footer>
+</main>
+<div class="sticky"><span>Free sample first:</span><a href="https://ajirich.gumroad.com/l/free-affiliate-hook-bank?utm_source=s3n_cohort_membership&utm_medium=calculator&utm_campaign=batch5">Free Affiliate Hooks sample</a><button type="button" onclick="shareResult()">Share result</button></div>
+<script>
+const fmt$=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtN=v=>Math.round(v).toLocaleString('en-US');
+function num(id){const el=document.getElementById(id);let v=parseFloat(el.value);if(!isFinite(v)||v<0)v=0;return v;}
+function pct(id){return Math.min(100,num(id))/100;}
+function calc(){
+ const t=document.body.dataset.tool;let out=[];
+ if(t==='churn'){const m=num('f0'),price=num('f1'),churn=pct('f2'),joined=num('f3'),cost=num('f4'),fee=pct('f5');
+  const lost=m*churn,remaining=m-lost,ending=remaining+joined;
+  const retained=remaining*price,net=retained*(1-fee)-ending*cost,lostRev=lost*price*(1-fee);
+  out=[['Members lost to churn',fmtN(lost)],['Members remaining',fmtN(remaining)],['Ending members after new joins',fmtN(ending)],['Retained revenue',fmt$(retained)],['Net retained after fees + costs',fmt$(net)],['Revenue lost to churn',fmt$(lostRev)]];}
+ if(t==='cohort'){const r=num('f0'),seats=num('f1'),click=pct('f2'),co=pct('f3'),price=num('f4'),fee=pct('f5');
+  const visits=r*click,demand=visits*co,filled=Math.min(demand,seats);
+  const gross=filled*price,net=gross*(1-fee);
+  out=[['Program page visits',fmtN(visits)],['Enrollment demand',fmtN(demand)],['Seats filled',fmtN(filled)],['Fill rate',seats>0?((filled/seats)*100).toFixed(1)+'%':'0%'],['Seats remaining',fmtN(Math.max(0,seats-filled))],['Net revenue after fees',fmt$(net)]];}
+ if(t==='cpm'){const dl=num('f0'),eps=num('f1'),spots=num('f2'),sell=pct('f3'),cpm=num('f4'),fee=pct('f5');
+  const monthly=dl*eps,paid=monthly*spots*sell,gross=paid/1000*cpm,net=gross*(1-fee);
+  out=[['Monthly downloads',fmtN(monthly)],['Paid impressions',fmtN(paid)],['Gross sponsor revenue per month',fmt$(gross)],['Gross per episode',eps>0?fmt$(gross/eps):'$0.00'],['Net monthly after fees',fmt$(net)],['Net per episode',eps>0?fmt$(net/eps):'$0.00']];}
+ if(t==='affiliate'){const clicks=num('f0'),co=pct('f1'),aov=num('f2'),comm=pct('f3'),rf=pct('f4');
+  const orders=clicks*co,keptOrders=orders*(1-rf),gross=orders*aov;
+  const grossComm=gross*comm,keptComm=grossComm*(1-rf);
+  out=[['Estimated orders',fmtN(orders)],['Kept orders after refunds',fmtN(keptOrders)],['Gross sales',fmt$(gross)],['Gross commission',fmt$(grossComm)],['Kept commission after refunds',fmt$(keptComm)],['Earnings per click',clicks>0?fmt$(keptComm/clicks):'$0.00']];}
+ document.getElementById('results').innerHTML=out.map(x=>'<div class="result"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
+ return out;
+}
+function shareResult(){
+ const params=new URLSearchParams();
+ document.querySelectorAll('input').forEach(i=>params.set(i.id,i.value));
+ const url=location.origin+location.pathname+'?'+params.toString();
+ const text=document.title+' — my numbers: '+calc().map(x=>x[0]+': '+x[1]).join(', ')+' '+url;
+ if(navigator.share){navigator.share({title:document.title,text:text,url:url}).catch(()=>{});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('Result copied — paste it anywhere to share.'));}
+}
+function saveResult(){
+ const lines=[document.title,'',...calc().map(x=>x[0]+': '+x[1]),'',location.href,'Estimates only, not a guarantee.'];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));
+ a.download='calculator-result.txt';a.click();URL.revokeObjectURL(a.href);
+}
+window.addEventListener('DOMContentLoaded',()=>{
+ const q=new URLSearchParams(location.search);
+ document.querySelectorAll('input').forEach(i=>{if(q.has(i.id))i.value=q.get(i.id);i.addEventListener('input',calc);});
+ calc();
+});
+</script>
+</body>
+</html>
