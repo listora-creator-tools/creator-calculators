@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop Seat Pricing Calculator for Finance Educators | Listora Creator Tools</title>
+<meta name="description" content="Free workshop seat pricing calculator built for finance educators: run the numbers behind budgeting courses, spreadsheet templates, money workshops, and planning checklists before you commit. Instant results, no sign-up.">
+<link rel="canonical" href="https://listora-creator-tools.github.io/creator-calculators/workshop-seat-pricing-calculator-for-finance-educators/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.65;color:#1c2430;background:#f7f5f0}
+main{max-width:860px;margin:0 auto;padding:28px 20px 110px}h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{font-size:1.35rem;margin-top:1.6em}
+a{color:#6b3df0}.eyebrow{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:#6b3df0}
+.card{background:#fff;border:1px solid #e4ded2;border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 2px 10px rgba(30,25,10,.05)}
+label{display:block;font-weight:600;margin:14px 0 4px}input{width:100%;padding:12px;font-size:17px;border:1px solid #c9c2b2;border-radius:10px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.result{background:#f1ecff;border-radius:12px;padding:14px}.result b{display:block;font-size:1.35rem}.result span{font-size:.9rem;color:#4a4458}
+button,.btn{display:inline-block;background:#6b3df0;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.secondary,button.secondary{background:#fff;color:#6b3df0;border:2px solid #6b3df0}
+.locked li{margin:8px 0}.locked .blur{filter:blur(4px);user-select:none}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#1c2430;color:#fff;padding:12px 16px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:10}
+.sticky a{color:#fff;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.small{font-size:.92rem;color:#5a5468}footer{margin-top:40px}
+@media(max-width:560px){h1{font-size:1.6rem}main{padding:20px 16px 130px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Workshop Seat Pricing Calculator for finance educators", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://listora-creator-tools.github.io/creator-calculators/workshop-seat-pricing-calculator-for-finance-educators/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What fill rate should I assume?", "acceptedAnswer": {"@type": "Answer", "text": "Use seats sold divided by seats available from a comparable past workshop. For a first workshop, model a modest fill rate and check that break-even seats stay well below capacity."}}, {"@type": "Question", "name": "Why split fixed and variable costs?", "acceptedAnswer": {"@type": "Answer", "text": "Fixed costs stay the same whether ten or twenty people attend, while materials scale per person. Splitting them shows exactly how many seats you must sell to break even."}}, {"@type": "Question", "name": "What if break-even seats exceed capacity?", "acceptedAnswer": {"@type": "Answer", "text": "The price, costs, or room size need to change before you announce. Raise the ticket price, cut fixed costs, or add seats \u2014 do not rely on a sellout to survive."}}]}]</script>
+</head>
+<body data-tool="workshop">
+<main>
+<p class="eyebrow">Listora Creator Tools · Free calculator</p>
+<h1>What should a workshop seat cost once venue, materials, and fees count?</h1>
+<p>A free workshop seat pricing calculator for finance educators working with budgeting courses, spreadsheet templates, money workshops, and planning checklists. Change any number and the result updates instantly — no sign-up, nothing to install.</p>
+<section class="card" aria-label="Calculator">
+<label for="f0">Seats available</label><input id="f0" type="number" min="0" step="1" value="30" inputmode="decimal">
+<label for="f1">Expected fill rate (% of seats sold)</label><input id="f1" type="number" min="0" step="1" value="65" inputmode="decimal">
+<label for="f2">Ticket price per seat (USD)</label><input id="f2" type="number" min="0" step="0.01" value="95" inputmode="decimal">
+<label for="f3">Fixed costs: venue + setup (USD)</label><input id="f3" type="number" min="0" step="1" value="420" inputmode="decimal">
+<label for="f4">Variable cost per attendee (USD)</label><input id="f4" type="number" min="0" step="0.01" value="12" inputmode="decimal">
+<label for="f5">Platform and payment fees (%)</label><input id="f5" type="number" min="0" step="0.1" value="10" inputmode="decimal">
+<div class="results" id="results" aria-live="polite"></div>
+<p style="margin-top:18px"><button type="button" onclick="shareResult()">Share my result</button>
+<button type="button" class="secondary" onclick="saveResult()">Save result</button></p>
+<p class="small">Sharing carries your numbers in the link, so whoever opens it sees the same scenario.</p>
+</section>
+<h2>What is the quick answer for finance educators?</h2>
+<p>For finance educators, workshop seat pricing must cover venue, materials, and platform fees before it pays for your teaching time. Enter seats available, expected fill rate, ticket price, fixed costs, variable cost per attendee, and platform fees. The calculator estimates attendees, gross ticket revenue, total costs, net profit, margin per attendee, and break-even seats.</p>
+<h2>How is it calculated?</h2>
+<p>Attendees = seats available × fill rate. Gross ticket revenue = attendees × ticket price. Net after fees = gross revenue × (1 − platform fees). Total costs = fixed costs + variable cost per attendee × attendees, and net profit = net after fees − total costs. Break-even seats = fixed costs ÷ (ticket price × (1 − platform fees) − variable cost per attendee).</p>
+<p><strong>Worked example:</strong> With the starting numbers — 30 seats at a 65% fill rate and $95.00 per seat — about 20 attend, for $1,852.50 gross. Fixed costs of $420.00 plus $12.00 per attendee total $654.00, leaving $1,013.25 net profit after 10% fees. Break-even is 6 seats.</p>
+<h2>How should finance educators use this in real life?</h2>
+<p>Picture a worked budget example shows the inputs, assumptions, and trade-offs behind the final number. That is the moment learners deciding whether a budgeting course, spreadsheet pack, or workshop fits their situation and goals decide whether an offer feels honest, and it is also where the numbers in this calculator are won or lost. Run the estimate before you commit, then again with your real results afterward. One caution for this niche: education versus personalized financial advice, assumptions, region or tax limits, and update policy must be explicit.</p>
+<section class="card">
+<h2>Which pro metrics stay locked?</h2>
+<ul class="locked"><li><span class="blur">Pro metric:</span> Seat-cap and waitlist rules that protect the room experience</li>
+<li><span class="blur">Pro metric:</span> Early-bird pricing that fills seats without training discounts</li>
+<li><span class="blur">Pro metric:</span> Materials lists and cost checks to run before you announce</li></ul>
+<p>Start with the free sample, then unlock the full systems when the numbers say you are ready.</p>
+<p><a class="btn" href="https://ajirich.gumroad.com/l/free-gumroad-profit-formulas?utm_source=s3n_workshop_finance&utm_medium=calculator&utm_campaign=batch7">Get the Free Profit Formulas sample</a></p>
+<p class="small">Free Profit Formulas sample: simple formulas for pricing seats and offers without guessing. Gumroad handles delivery by email — there is no separate form on this page.</p>
+<p>Ready for the complete toolkit? See the <a href="https://ajirich.gumroad.com/l/ai-creator-business-bundle?utm_source=s3n_workshop_finance&utm_medium=calculator&utm_campaign=batch7">creator bundle</a> or the <a href="https://ajirich.gumroad.com/l/ai-creator-vault-club?utm_source=s3n_workshop_finance&utm_medium=calculator&utm_campaign=batch7">AI &amp; Creator Vault Club membership</a> on Gumroad.</p>
+</section>
+<h2>Frequently asked questions</h2>
+<h3>What fill rate should I assume?</h3><p>Use seats sold divided by seats available from a comparable past workshop. For a first workshop, model a modest fill rate and check that break-even seats stay well below capacity.</p>
+<h3>Why split fixed and variable costs?</h3><p>Fixed costs stay the same whether ten or twenty people attend, while materials scale per person. Splitting them shows exactly how many seats you must sell to break even.</p>
+<h3>What if break-even seats exceed capacity?</h3><p>The price, costs, or room size need to change before you announce. Raise the ticket price, cut fixed costs, or add seats — do not rely on a sellout to survive.</p>
+<h2>Which related calculators should you try next?</h2>
+<ul>
+<li><a href="../">All Listora creator calculators</a></li>
+<li><a href="../challenge-launch-conversion-estimator-for-finance-educators/">Challenge Launch Conversion Estimator for finance educators</a></li>
+<li><a href="../workshop-seat-pricing-calculator-for-dance-instructors/">Workshop Seat Pricing Calculator for dance instructors</a></li>
+<li><a href="../workshop-seat-pricing-calculator-for-art-teachers/">Workshop Seat Pricing Calculator for art teachers</a></li>
+<li><a href="../workshop-seat-pricing-calculator-for-coding-tutors/">Workshop Seat Pricing Calculator for coding tutors</a></li>
+<li><a href="../workshop-seat-pricing-calculator-for-history-creators/">Workshop Seat Pricing Calculator for history creators</a></li>
+</ul>
+<footer><p class="small">Built by Listora Creator Tools for creators in the US and Canada. Estimates only, based on the numbers you enter — not a guarantee of income, sales, or platform results.</p></footer>
+</main>
+<div class="sticky"><span>Free sample first:</span><a href="https://ajirich.gumroad.com/l/free-gumroad-profit-formulas?utm_source=s3n_workshop_finance&utm_medium=calculator&utm_campaign=batch7">Free Profit Formulas sample</a><button type="button" onclick="shareResult()">Share result</button></div>
+<script>
+const fmt$=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtN=v=>Math.round(v).toLocaleString('en-US');
+function num(id){const el=document.getElementById(id);let v=parseFloat(el.value);if(!isFinite(v)||v<0)v=0;return v;}
+function pct(id){return Math.min(100,num(id))/100;}
+function calc(){
+ const t=document.body.dataset.tool;let out=[];
+ if(t==='challenge'){const r=num('f0'),fin=pct('f1'),buy=pct('f2'),price=num('f3'),fee=pct('f4'),rf=pct('f5');
+  const finishers=r*fin,buyers=finishers*buy,gross=buyers*price,refunds=gross*rf,net=gross*(1-rf)*(1-fee);
+  out=[['Finishers',fmtN(finishers)],['Estimated buyers',fmtN(buyers)],['Gross revenue',fmt$(gross)],['Refund amount',fmt$(refunds)],['Net kept after fees + refunds',fmt$(net)],['Revenue per registrant',r>0?fmt$(net/r):'$0.00']];}
+ if(t==='workshop'){const seats=num('f0'),fill=pct('f1'),price=num('f2'),fixed=num('f3'),variable=num('f4'),fee=pct('f5');
+  const attendees=seats*fill,gross=attendees*price,costs=fixed+variable*attendees;
+  const net=gross*(1-fee)-costs,perSeat=price*(1-fee)-variable;
+  out=[['Expected attendees',fmtN(attendees)],['Gross ticket revenue',fmt$(gross)],['Total costs (fixed + per attendee)',fmt$(costs)],['Net profit after fees + costs',fmt$(net)],['Margin per attendee',attendees>0?fmt$(net/attendees):'$0.00'],['Break-even seats',perSeat>0?fmtN(Math.ceil(fixed/perSeat)):'n/a']];}
+ if(t==='upgrade'){const eligible=num('f0'),take=pct('f1'),price=num('f2'),disc=pct('f3'),fee=pct('f4'),rf=pct('f5');
+  const upgraders=eligible*take,gross=upgraders*price*(1-disc),given=upgraders*price*disc;
+  const refunds=gross*rf,net=gross*(1-rf)*(1-fee);
+  out=[['Estimated upgraders',fmtN(upgraders)],['Discounted gross revenue',fmt$(gross)],['Discount given away',fmt$(given)],['Refund amount',fmt$(refunds)],['Net kept after fees + refunds',fmt$(net)],['Revenue per eligible buyer',eligible>0?fmt$(net/eligible):'$0.00']];}
+ if(t==='event'){const r=num('f0'),click=pct('f1'),co=pct('f2'),price=num('f3'),fee=pct('f4'),cancel=pct('f5');
+  const visits=r*click,tickets=visits*co,gross=tickets*price;
+  const kept=tickets*(1-cancel),net=gross*(1-cancel)*(1-fee);
+  out=[['Ticket-page visits',fmtN(visits)],['Tickets sold',fmtN(tickets)],['Gross ticket revenue',fmt$(gross)],['Kept tickets after cancellations',fmtN(kept)],['Net kept after fees + cancellations',fmt$(net)],['Revenue per member reached',r>0?fmt$(net/r):'$0.00']];}
+ document.getElementById('results').innerHTML=out.map(x=>'<div class="result"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
+ return out;
+}
+function shareResult(){
+ const params=new URLSearchParams();
+ document.querySelectorAll('input').forEach(i=>params.set(i.id,i.value));
+ const url=location.origin+location.pathname+'?'+params.toString();
+ const text=document.title+' — my numbers: '+calc().map(x=>x[0]+': '+x[1]).join(', ')+' '+url;
+ if(navigator.share){navigator.share({title:document.title,text:text,url:url}).catch(()=>{});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('Result copied — paste it anywhere to share.'));}
+}
+function saveResult(){
+ const lines=[document.title,'',...calc().map(x=>x[0]+': '+x[1]),'',location.href,'Estimates only, not a guarantee.'];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));
+ a.download='calculator-result.txt';a.click();URL.revokeObjectURL(a.href);
+}
+window.addEventListener('DOMContentLoaded',()=>{
+ const q=new URLSearchParams(location.search);
+ document.querySelectorAll('input').forEach(i=>{if(q.has(i.id))i.value=q.get(i.id);i.addEventListener('input',calc);});
+ calc();
+});
+</script>
+</body>
+</html>
