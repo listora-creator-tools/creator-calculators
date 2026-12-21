@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbook Pricing Margin Calculator for Cooking Instructors | Listora Creator Tools</title>
+<meta name="description" content="Free workbook pricing margin calculator built for cooking instructors: run the numbers behind live cooking classes, recipe workbooks, meal-plan guides, and seasonal workshop seats before you commit. Instant results, no sign-up.">
+<link rel="canonical" href="https://listora-creator-tools.github.io/creator-calculators/workbook-pricing-margin-calculator-for-cooking-instructors/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.65;color:#1c2430;background:#f7f5f0}
+main{max-width:860px;margin:0 auto;padding:28px 20px 110px}h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{font-size:1.35rem;margin-top:1.6em}
+a{color:#6b3df0}.eyebrow{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:#6b3df0}
+.card{background:#fff;border:1px solid #e4ded2;border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 2px 10px rgba(30,25,10,.05)}
+label{display:block;font-weight:600;margin:14px 0 4px}input{width:100%;padding:12px;font-size:17px;border:1px solid #c9c2b2;border-radius:10px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.result{background:#f1ecff;border-radius:12px;padding:14px}.result b{display:block;font-size:1.35rem}.result span{font-size:.9rem;color:#4a4458}
+button,.btn{display:inline-block;background:#6b3df0;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.secondary,button.secondary{background:#fff;color:#6b3df0;border:2px solid #6b3df0}
+.locked li{margin:8px 0}.locked .blur{filter:blur(4px);user-select:none}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#1c2430;color:#fff;padding:12px 16px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:10}
+.sticky a{color:#fff;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.small{font-size:.92rem;color:#5a5468}footer{margin-top:40px}
+@media(max-width:560px){h1{font-size:1.6rem}main{padding:20px 16px 130px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Workbook Pricing Margin Calculator for cooking instructors", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://listora-creator-tools.github.io/creator-calculators/workbook-pricing-margin-calculator-for-cooking-instructors/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What discount should I assume?", "acceptedAnswer": {"@type": "Answer", "text": "Use the average discount actually given across recent sales, including launch offers and coupons, not the headline discount. A workbook rarely sells at full list price every time."}}, {"@type": "Question", "name": "Why subtract cost per copy separately?", "acceptedAnswer": {"@type": "Answer", "text": "Printing, delivery, and support costs scale with every copy sold, while fees scale with revenue. Splitting them shows whether a lower price still leaves profit per copy."}}, {"@type": "Question", "name": "What margin percent is healthy?", "acceptedAnswer": {"@type": "Answer", "text": "There is no universal number. Compare margin here with the time the workbook took to make and support; a thin margin needs high volume or a higher price to be worth it."}}]}]</script>
+</head>
+<body data-tool="workbook">
+<main>
+<p class="eyebrow">Listora Creator Tools · Free calculator</p>
+<h1>Does that workbook price still leave margin after discounts and refunds?</h1>
+<p>A free workbook pricing margin calculator for cooking instructors working with live cooking classes, recipe workbooks, meal-plan guides, and seasonal workshop seats. Change any number and the result updates instantly — no sign-up, nothing to install.</p>
+<section class="card" aria-label="Calculator">
+<label for="f0">Copies sold per month</label><input id="f0" type="number" min="0" step="1" value="220" inputmode="decimal">
+<label for="f1">List price per copy (USD)</label><input id="f1" type="number" min="0" step="0.01" value="29" inputmode="decimal">
+<label for="f2">Average discount (% off list price)</label><input id="f2" type="number" min="0" step="1" value="15" inputmode="decimal">
+<label for="f3">Platform and payment fees (%)</label><input id="f3" type="number" min="0" step="0.1" value="10" inputmode="decimal">
+<label for="f4">Refund rate (%)</label><input id="f4" type="number" min="0" step="0.5" value="3" inputmode="decimal">
+<label for="f5">Cost per copy: printing, delivery, support (USD)</label><input id="f5" type="number" min="0" step="0.01" value="2" inputmode="decimal">
+<div class="results" id="results" aria-live="polite"></div>
+<p style="margin-top:18px"><button type="button" onclick="shareResult()">Share my result</button>
+<button type="button" class="secondary" onclick="saveResult()">Save result</button></p>
+<p class="small">Sharing carries your numbers in the link, so whoever opens it sees the same scenario.</p>
+</section>
+<h2>What is the quick answer for cooking instructors?</h2>
+<p>For cooking instructors, workbook pricing must leave real margin after discounts, fees, refunds, and per-copy costs. Enter copies sold per month, list price, average discount, platform fees, expected refund rate, and cost per copy. The calculator estimates discounted gross revenue, refund amount, total copy costs, net profit, margin percent, and profit per copy sold.</p>
+<h2>How is it calculated?</h2>
+<p>Discounted gross revenue = copies sold × list price × (1 − average discount). Refund amount = discounted gross revenue × refund rate. Net profit = discounted gross revenue × (1 − refund rate) × (1 − platform fees) − copies sold × cost per copy. Margin percent = net profit ÷ discounted gross revenue, and profit per copy = net profit ÷ copies sold.</p>
+<p><strong>Worked example:</strong> With the starting numbers — 220 copies a month at $29.00 with 15% average discount — discounted gross revenue is $5,423.00. After 3% refunds ($162.69), 10% fees, and $440.00 of per-copy costs, net profit is $4,294.28, a 79.2% margin or $19.52 per copy.</p>
+<h2>How should cooking instructors use this in real life?</h2>
+<p>Picture a short cooking clip shows the prep, the pan, and the plating a student actually follows along with at home. That is the moment home cooks deciding whether a class, workbook, or seasonal menu plan fits their skill, kitchen, and budget decide whether an offer feels honest, and it is also where the numbers in this calculator are won or lost. Run the estimate before you commit, then again with your real results afterward. One caution for this niche: skill level, equipment and ingredient needs, dietary limits, and whether recordings are included must be plain.</p>
+<section class="card">
+<h2>Which pro metrics stay locked?</h2>
+<ul class="locked"><li><span class="blur">Pro metric:</span> Workbook contents that justify the price without padding pages</li>
+<li><span class="blur">Pro metric:</span> Discount rules that reward early buyers without training waiting</li>
+<li><span class="blur">Pro metric:</span> Support-cost checks to run before you announce a new edition</li></ul>
+<p>Start with the free sample, then unlock the full systems when the numbers say you are ready.</p>
+<p><a class="btn" href="https://ajirich.gumroad.com/l/free-gumroad-profit-formulas?utm_source=s3n_workbook_cooking&utm_medium=calculator&utm_campaign=batch8">Get the Free Profit Formulas sample</a></p>
+<p class="small">Free Profit Formulas sample: simple formulas for pricing workbooks and offers without guessing. Gumroad handles delivery by email — there is no separate form on this page.</p>
+<p>Ready for the complete toolkit? See the <a href="https://ajirich.gumroad.com/l/ai-creator-business-bundle?utm_source=s3n_workbook_cooking&utm_medium=calculator&utm_campaign=batch8">creator bundle</a> or the <a href="https://ajirich.gumroad.com/l/ai-creator-vault-club?utm_source=s3n_workbook_cooking&utm_medium=calculator&utm_campaign=batch8">AI &amp; Creator Vault Club membership</a> on Gumroad.</p>
+</section>
+<h2>Frequently asked questions</h2>
+<h3>What discount should I assume?</h3><p>Use the average discount actually given across recent sales, including launch offers and coupons, not the headline discount. A workbook rarely sells at full list price every time.</p>
+<h3>Why subtract cost per copy separately?</h3><p>Printing, delivery, and support costs scale with every copy sold, while fees scale with revenue. Splitting them shows whether a lower price still leaves profit per copy.</p>
+<h3>What margin percent is healthy?</h3><p>There is no universal number. Compare margin here with the time the workbook took to make and support; a thin margin needs high volume or a higher price to be worth it.</p>
+<h2>Which related calculators should you try next?</h2>
+<ul>
+<li><a href="../">All Listora creator calculators</a></li>
+<li><a href="../webinar-show-up-rate-estimator-for-cooking-instructors/">Webinar Show-Up Rate Estimator for cooking instructors</a></li>
+<li><a href="../workbook-pricing-margin-calculator-for-gardening-creators/">Workbook Pricing Margin Calculator for gardening creators</a></li>
+<li><a href="../workbook-pricing-margin-calculator-for-sewing-creators/">Workbook Pricing Margin Calculator for sewing creators</a></li>
+<li><a href="../workbook-pricing-margin-calculator-for-chess-coaches/">Workbook Pricing Margin Calculator for chess coaches</a></li>
+<li><a href="../workbook-pricing-margin-calculator-for-calligraphy-teachers/">Workbook Pricing Margin Calculator for calligraphy teachers</a></li>
+</ul>
+<footer><p class="small">Built by Listora Creator Tools for creators in the US and Canada. Estimates only, based on the numbers you enter — not a guarantee of income, sales, or platform results.</p></footer>
+</main>
+<div class="sticky"><span>Free sample first:</span><a href="https://ajirich.gumroad.com/l/free-gumroad-profit-formulas?utm_source=s3n_workbook_cooking&utm_medium=calculator&utm_campaign=batch8">Free Profit Formulas sample</a><button type="button" onclick="shareResult()">Share result</button></div>
+<script>
+const fmt$=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtN=v=>Math.round(v).toLocaleString('en-US');
+function num(id){const el=document.getElementById(id);let v=parseFloat(el.value);if(!isFinite(v)||v<0)v=0;return v;}
+function pct(id){return Math.min(100,num(id))/100;}
+function calc(){
+ const t=document.body.dataset.tool;let out=[];
+ if(t==='challenge'){const r=num('f0'),fin=pct('f1'),buy=pct('f2'),price=num('f3'),fee=pct('f4'),rf=pct('f5');
+  const finishers=r*fin,buyers=finishers*buy,gross=buyers*price,refunds=gross*rf,net=gross*(1-rf)*(1-fee);
+  out=[['Finishers',fmtN(finishers)],['Estimated buyers',fmtN(buyers)],['Gross revenue',fmt$(gross)],['Refund amount',fmt$(refunds)],['Net kept after fees + refunds',fmt$(net)],['Revenue per registrant',r>0?fmt$(net/r):'$0.00']];}
+ if(t==='workshop'){const seats=num('f0'),fill=pct('f1'),price=num('f2'),fixed=num('f3'),variable=num('f4'),fee=pct('f5');
+  const attendees=seats*fill,gross=attendees*price,costs=fixed+variable*attendees;
+  const net=gross*(1-fee)-costs,perSeat=price*(1-fee)-variable;
+  out=[['Expected attendees',fmtN(attendees)],['Gross ticket revenue',fmt$(gross)],['Total costs (fixed + per attendee)',fmt$(costs)],['Net profit after fees + costs',fmt$(net)],['Margin per attendee',attendees>0?fmt$(net/attendees):'$0.00'],['Break-even seats',perSeat>0?fmtN(Math.ceil(fixed/perSeat)):'n/a']];}
+ if(t==='upgrade'){const eligible=num('f0'),take=pct('f1'),price=num('f2'),disc=pct('f3'),fee=pct('f4'),rf=pct('f5');
+  const upgraders=eligible*take,gross=upgraders*price*(1-disc),given=upgraders*price*disc;
+  const refunds=gross*rf,net=gross*(1-rf)*(1-fee);
+  out=[['Estimated upgraders',fmtN(upgraders)],['Discounted gross revenue',fmt$(gross)],['Discount given away',fmt$(given)],['Refund amount',fmt$(refunds)],['Net kept after fees + refunds',fmt$(net)],['Revenue per eligible buyer',eligible>0?fmt$(net/eligible):'$0.00']];}
+ if(t==='event'){const r=num('f0'),click=pct('f1'),co=pct('f2'),price=num('f3'),fee=pct('f4'),cancel=pct('f5');
+  const visits=r*click,tickets=visits*co,gross=tickets*price;
+  const kept=tickets*(1-cancel),net=gross*(1-cancel)*(1-fee);
+  out=[['Ticket-page visits',fmtN(visits)],['Tickets sold',fmtN(tickets)],['Gross ticket revenue',fmt$(gross)],['Kept tickets after cancellations',fmtN(kept)],['Net kept after fees + cancellations',fmt$(net)],['Revenue per member reached',r>0?fmt$(net/r):'$0.00']];}
+ document.getElementById('results').innerHTML=out.map(x=>'<div class="result"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
+ return out;
+}
+function shareResult(){
+ const params=new URLSearchParams();
+ document.querySelectorAll('input').forEach(i=>params.set(i.id,i.value));
+ const url=location.origin+location.pathname+'?'+params.toString();
+ const text=document.title+' — my numbers: '+calc().map(x=>x[0]+': '+x[1]).join(', ')+' '+url;
+ if(navigator.share){navigator.share({title:document.title,text:text,url:url}).catch(()=>{});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('Result copied — paste it anywhere to share.'));}
+}
+function saveResult(){
+ const lines=[document.title,'',...calc().map(x=>x[0]+': '+x[1]),'',location.href,'Estimates only, not a guarantee.'];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));
+ a.download='calculator-result.txt';a.click();URL.revokeObjectURL(a.href);
+}
+window.addEventListener('DOMContentLoaded',()=>{
+ const q=new URLSearchParams(location.search);
+ document.querySelectorAll('input').forEach(i=>{if(q.has(i.id))i.value=q.get(i.id);i.addEventListener('input',calc);});
+ calc();
+});
+</script>
+</body>
+</html>
