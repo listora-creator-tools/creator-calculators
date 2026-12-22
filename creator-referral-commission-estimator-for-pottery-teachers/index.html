@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator Referral Commission Estimator for Pottery Teachers | Listora Creator Tools</title>
+<meta name="description" content="Free creator referral commission estimator built for pottery teachers: run the numbers behind wheel-throwing classes, glaze recipe guides, hand-building courses, and studio workshop seats before you commit. Instant results, no sign-up.">
+<link rel="canonical" href="https://listora-creator-tools.github.io/creator-calculators/creator-referral-commission-estimator-for-pottery-teachers/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.65;color:#1c2430;background:#f7f5f0}
+main{max-width:860px;margin:0 auto;padding:28px 20px 110px}h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{font-size:1.35rem;margin-top:1.6em}
+a{color:#6b3df0}.eyebrow{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:#6b3df0}
+.card{background:#fff;border:1px solid #e4ded2;border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 2px 10px rgba(30,25,10,.05)}
+label{display:block;font-weight:600;margin:14px 0 4px}input{width:100%;padding:12px;font-size:17px;border:1px solid #c9c2b2;border-radius:10px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.result{background:#f1ecff;border-radius:12px;padding:14px}.result b{display:block;font-size:1.35rem}.result span{font-size:.9rem;color:#4a4458}
+button,.btn{display:inline-block;background:#6b3df0;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.secondary,button.secondary{background:#fff;color:#6b3df0;border:2px solid #6b3df0}
+.locked li{margin:8px 0}.locked .blur{filter:blur(4px);user-select:none}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#1c2430;color:#fff;padding:12px 16px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:10}
+.sticky a{color:#fff;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.small{font-size:.92rem;color:#5a5468}footer{margin-top:40px}
+@media(max-width:560px){h1{font-size:1.6rem}main{padding:20px 16px 130px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Creator Referral Commission Estimator for pottery teachers", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://listora-creator-tools.github.io/creator-calculators/creator-referral-commission-estimator-for-pottery-teachers/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What conversion rate should I plan with?", "acceptedAnswer": {"@type": "Answer", "text": "Use referred sales divided by referrals sent from your own program if you track it. Warm referrals usually convert better than cold traffic, but model a cautious rate until your data proves otherwise."}}, {"@type": "Question", "name": "Why claw back commission on refunds?", "acceptedAnswer": {"@type": "Answer", "text": "A refunded sale returns the buyer money, so commission paid on it would come straight out of your margin. Clawback terms keep the program sustainable and should be stated before partners join."}}, {"@type": "Question", "name": "How do I choose a commission rate?", "acceptedAnswer": {"@type": "Answer", "text": "Start from net kept per sale after commission, refunds, and your delivery costs. A rate partners love but that leaves you no margin will not survive the first payout cycle."}}]}]</script>
+</head>
+<body data-tool="referral">
+<main>
+<p class="eyebrow">Listora Creator Tools · Free calculator</p>
+<h1>Can you pay referral commission and still keep healthy margin per sale?</h1>
+<p>A free creator referral commission estimator for pottery teachers working with wheel-throwing classes, glaze recipe guides, hand-building courses, and studio workshop seats. Change any number and the result updates instantly — no sign-up, nothing to install.</p>
+<section class="card" aria-label="Calculator">
+<label for="f0">Active referrers (people)</label><input id="f0" type="number" min="0" step="1" value="60" inputmode="decimal">
+<label for="f1">Referrals per referrer per month</label><input id="f1" type="number" min="0" step="0.5" value="4" inputmode="decimal">
+<label for="f2">Referral conversion rate (% buying)</label><input id="f2" type="number" min="0" step="0.5" value="18" inputmode="decimal">
+<label for="f3">Offer price (USD)</label><input id="f3" type="number" min="0" step="0.01" value="49" inputmode="decimal">
+<label for="f4">Commission rate (% of price)</label><input id="f4" type="number" min="0" step="1" value="20" inputmode="decimal">
+<label for="f5">Refund rate: sales refunded, commission clawed back (%)</label><input id="f5" type="number" min="0" step="0.5" value="4" inputmode="decimal">
+<div class="results" id="results" aria-live="polite"></div>
+<p style="margin-top:18px"><button type="button" onclick="shareResult()">Share my result</button>
+<button type="button" class="secondary" onclick="saveResult()">Save result</button></p>
+<p class="small">Sharing carries your numbers in the link, so whoever opens it sees the same scenario.</p>
+</section>
+<h2>What is the quick answer for pottery teachers?</h2>
+<p>For pottery teachers, referral commission should reward partners without quietly eating the margin on every sale. Enter active referrers, referrals per referrer each month, referral conversion rate, offer price, commission rate, and expected refund rate. The calculator estimates referred sales, gross revenue, commission before clawbacks, clawback amount, net commission paid, and net kept after refunds and commission.</p>
+<h2>How is it calculated?</h2>
+<p>Referred sales = active referrers × referrals per referrer per month × referral conversion rate. Gross referred revenue = referred sales × offer price. Commission before clawbacks = gross revenue × commission rate. Clawback amount = commission × refund rate, because refunded sales cancel their commission. Net commission paid = commission × (1 − refund rate). Net kept = (gross revenue − commission) × (1 − refund rate), before platform fees.</p>
+<p><strong>Worked example:</strong> With the starting numbers — 60 active referrers sending 4 referrals each a month at a 18% conversion rate — about 43 referred sales of a $49.00 offer produce $2,116.80 gross. Commission at 20% is $423.36; after 4% refund clawbacks ($16.93), net commission paid is $406.43 and net kept after refunds and commission is $1,625.70.</p>
+<h2>How should pottery teachers use this in real life?</h2>
+<p>Picture a studio clip shows the centering, trimming, and glazing steps a student actually repeats at their own wheel. That is the moment hobby potters deciding whether a class, glaze guide, or studio session fits their wheel access, skill, and budget decide whether an offer feels honest, and it is also where the numbers in this calculator are won or lost. Run the estimate before you commit, then again with your real results afterward. One caution for this niche: wheel and kiln access, clay and glaze costs, skill level, and whether firing is included must be plain before checkout.</p>
+<section class="card">
+<h2>Which pro metrics stay locked?</h2>
+<ul class="locked"><li><span class="blur">Pro metric:</span> Referral invites past buyers actually forward to friends</li>
+<li><span class="blur">Pro metric:</span> Commission terms that stay fair when a sale is refunded</li>
+<li><span class="blur">Pro metric:</span> Partner updates that keep referrers sharing without spam</li></ul>
+<p>Start with the free sample, then unlock the full systems when the numbers say you are ready.</p>
+<p><a class="btn" href="https://ajirich.gumroad.com/l/free-affiliate-hook-bank?utm_source=s3n_referral_pottery&utm_medium=calculator&utm_campaign=batch9">Get the Free Affiliate Hooks sample</a></p>
+<p class="small">Free Affiliate Hooks sample: hooks that give your referral partners a reason to share. Gumroad handles delivery by email — there is no separate form on this page.</p>
+<p>Ready for the complete toolkit? See the <a href="https://ajirich.gumroad.com/l/ai-creator-business-bundle?utm_source=s3n_referral_pottery&utm_medium=calculator&utm_campaign=batch9">creator bundle</a> or the <a href="https://ajirich.gumroad.com/l/ai-creator-vault-club?utm_source=s3n_referral_pottery&utm_medium=calculator&utm_campaign=batch9">AI &amp; Creator Vault Club membership</a> on Gumroad.</p>
+</section>
+<h2>Frequently asked questions</h2>
+<h3>What conversion rate should I plan with?</h3><p>Use referred sales divided by referrals sent from your own program if you track it. Warm referrals usually convert better than cold traffic, but model a cautious rate until your data proves otherwise.</p>
+<h3>Why claw back commission on refunds?</h3><p>A refunded sale returns the buyer money, so commission paid on it would come straight out of your margin. Clawback terms keep the program sustainable and should be stated before partners join.</p>
+<h3>How do I choose a commission rate?</h3><p>Start from net kept per sale after commission, refunds, and your delivery costs. A rate partners love but that leaves you no margin will not survive the first payout cycle.</p>
+<h2>Which related calculators should you try next?</h2>
+<ul>
+<li><a href="../">All Listora creator calculators</a></li>
+<li><a href="../preorder-waitlist-conversion-estimator-for-pottery-teachers/">Preorder Waitlist Conversion Estimator for pottery teachers</a></li>
+<li><a href="../digital-bundle-price-ladder-calculator-for-pottery-teachers/">Digital Bundle Price Ladder Calculator for pottery teachers</a></li>
+<li><a href="../creator-referral-commission-estimator-for-watercolor-artists/">Creator Referral Commission Estimator for watercolor artists</a></li>
+<li><a href="../creator-referral-commission-estimator-for-knitting-creators/">Creator Referral Commission Estimator for knitting creators</a></li>
+<li><a href="../creator-referral-commission-estimator-for-language-tutors/">Creator Referral Commission Estimator for language tutors</a></li>
+</ul>
+<footer><p class="small">Built by Listora Creator Tools for creators in the US and Canada. Estimates only, based on the numbers you enter — not a guarantee of income, sales, or platform results.</p></footer>
+</main>
+<div class="sticky"><span>Free sample first:</span><a href="https://ajirich.gumroad.com/l/free-affiliate-hook-bank?utm_source=s3n_referral_pottery&utm_medium=calculator&utm_campaign=batch9">Free Affiliate Hooks sample</a><button type="button" onclick="shareResult()">Share result</button></div>
+<script>
+const fmt$=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtN=v=>Math.round(v).toLocaleString('en-US');
+function num(id){const el=document.getElementById(id);let v=parseFloat(el.value);if(!isFinite(v)||v<0)v=0;return v;}
+function pct(id){return Math.min(100,num(id))/100;}
+function calc(){
+ const t=document.body.dataset.tool;let out=[];
+ if(t==='preorderwaitlist'){const members=num('f0'),co=pct('f1'),price=num('f2'),fee=pct('f3'),rf=pct('f4'),fixed=num('f5');
+  const buyers=members*co,gross=buyers*price,refunds=gross*rf,net=gross*(1-rf)*(1-fee)-fixed;
+  const perBuyer=price*(1-rf)*(1-fee);
+  out=[['Preorder buyers',fmtN(buyers)],['Gross preorder revenue',fmt$(gross)],['Refund amount',fmt$(refunds)],['Net kept after fees, refunds + launch costs',fmt$(net)],['Revenue per waitlist member',members>0?fmt$(net/members):'$0.00'],['Break-even buyers',perBuyer>0?fmtN(Math.ceil(fixed/perBuyer)):'n/a']];}
+ if(t==='ladder'){const buyers=num('f0'),entry=num('f1'),midTake=pct('f2'),mid=num('f3'),premTake=pct('f4'),prem=num('f5');
+  const midBuyers=buyers*midTake,premBuyers=buyers*premTake;
+  const entryRev=buyers*entry,ladderRev=midBuyers*mid+premBuyers*prem,total=entryRev+ladderRev;
+  out=[['Mid-tier buyers',fmtN(midBuyers)],['Premium buyers',fmtN(premBuyers)],['Entry-tier revenue',fmt$(entryRev)],['Ladder revenue (mid + premium)',fmt$(ladderRev)],['Total gross revenue',fmt$(total)],['Average revenue per buyer',buyers>0?fmt$(total/buyers):'$0.00']];}
+ if(t==='referral'){const referrers=num('f0'),per=num('f1'),co=pct('f2'),price=num('f3'),comm=pct('f4'),rf=pct('f5');
+  const sales=referrers*per*co,gross=sales*price,commission=gross*comm,claw=commission*rf;
+  const netComm=commission*(1-rf),netKept=(gross-commission)*(1-rf);
+  out=[['Referred sales',fmtN(sales)],['Gross referred revenue',fmt$(gross)],['Commission before clawbacks',fmt$(commission)],['Clawback amount',fmt$(claw)],['Net commission paid',fmt$(netComm)],['Net kept after refunds + commission',fmt$(netKept)]];}
+ if(t==='evergreen'){const visitors=num('f0'),co=pct('f1'),price=num('f2'),fee=pct('f3'),rf=pct('f4'),costs=num('f5');
+  const buyers=visitors*co,gross=buyers*price,refunds=gross*rf,net=gross*(1-rf)*(1-fee)-costs;
+  const perBuyer=price*(1-rf)*(1-fee),beBuyers=perBuyer>0?Math.ceil(costs/perBuyer):0;
+  out=[['Buyers per month',fmtN(buyers)],['Gross revenue',fmt$(gross)],['Refund amount',fmt$(refunds)],['Net kept after fees, refunds + costs',fmt$(net)],['Break-even buyers',perBuyer>0?fmtN(beBuyers):'n/a'],['Break-even monthly visitors',perBuyer>0&&co>0?fmtN(Math.ceil(beBuyers/co)):'n/a']];}
+ document.getElementById('results').innerHTML=out.map(x=>'<div class="result"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
+ return out;
+}
+function shareResult(){
+ const params=new URLSearchParams();
+ document.querySelectorAll('input').forEach(i=>params.set(i.id,i.value));
+ const url=location.origin+location.pathname+'?'+params.toString();
+ const text=document.title+' — my numbers: '+calc().map(x=>x[0]+': '+x[1]).join(', ')+' '+url;
+ if(navigator.share){navigator.share({title:document.title,text:text,url:url}).catch(()=>{});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('Result copied — paste it anywhere to share.'));}
+}
+function saveResult(){
+ const lines=[document.title,'',...calc().map(x=>x[0]+': '+x[1]),'',location.href,'Estimates only, not a guarantee.'];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));
+ a.download='calculator-result.txt';a.click();URL.revokeObjectURL(a.href);
+}
+window.addEventListener('DOMContentLoaded',()=>{
+ const q=new URLSearchParams(location.search);
+ document.querySelectorAll('input').forEach(i=>{if(q.has(i.id))i.value=q.get(i.id);i.addEventListener('input',calc);});
+ calc();
+});
+</script>
+</body>
+</html>

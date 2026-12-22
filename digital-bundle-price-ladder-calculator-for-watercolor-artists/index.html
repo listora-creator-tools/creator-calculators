@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Bundle Price Ladder Calculator for Watercolor Artists | Listora Creator Tools</title>
+<meta name="description" content="Free digital bundle price ladder calculator built for watercolor artists: run the numbers behind watercolor classes, reference photo packs, technique courses, and paint-along seats before you commit. Instant results, no sign-up.">
+<link rel="canonical" href="https://listora-creator-tools.github.io/creator-calculators/digital-bundle-price-ladder-calculator-for-watercolor-artists/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.65;color:#1c2430;background:#f7f5f0}
+main{max-width:860px;margin:0 auto;padding:28px 20px 110px}h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{font-size:1.35rem;margin-top:1.6em}
+a{color:#6b3df0}.eyebrow{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:#6b3df0}
+.card{background:#fff;border:1px solid #e4ded2;border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 2px 10px rgba(30,25,10,.05)}
+label{display:block;font-weight:600;margin:14px 0 4px}input{width:100%;padding:12px;font-size:17px;border:1px solid #c9c2b2;border-radius:10px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.result{background:#f1ecff;border-radius:12px;padding:14px}.result b{display:block;font-size:1.35rem}.result span{font-size:.9rem;color:#4a4458}
+button,.btn{display:inline-block;background:#6b3df0;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.secondary,button.secondary{background:#fff;color:#6b3df0;border:2px solid #6b3df0}
+.locked li{margin:8px 0}.locked .blur{filter:blur(4px);user-select:none}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#1c2430;color:#fff;padding:12px 16px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:10}
+.sticky a{color:#fff;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.small{font-size:.92rem;color:#5a5468}footer{margin-top:40px}
+@media(max-width:560px){h1{font-size:1.6rem}main{padding:20px 16px 130px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Digital Bundle Price Ladder Calculator for watercolor artists", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://listora-creator-tools.github.io/creator-calculators/digital-bundle-price-ladder-calculator-for-watercolor-artists/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are the tier prices add-ons or full prices?", "acceptedAnswer": {"@type": "Answer", "text": "This calculator treats mid and premium prices as upgrade amounts paid on top of the entry price. If your tiers are standalone prices instead, enter the difference between tiers as the upgrade price."}}, {"@type": "Question", "name": "What take rates should I assume?", "acceptedAnswer": {"@type": "Answer", "text": "Use upgrades divided by entry buyers from your own sales if you have them. For a new ladder, model modest take rates first and treat anything higher as upside to prove with real sales."}}, {"@type": "Question", "name": "Why is this gross revenue, not net?", "acceptedAnswer": {"@type": "Answer", "text": "Fees and refunds differ by platform and offer, so this page isolates the ladder itself. Compare average revenue per buyer across ladder designs, then apply your real fee and refund rates before deciding."}}]}]</script>
+</head>
+<body data-tool="ladder">
+<main>
+<p class="eyebrow">Listora Creator Tools · Free calculator</p>
+<h1>What could a three-tier price ladder earn from the buyers you already get?</h1>
+<p>A free digital bundle price ladder calculator for watercolor artists working with watercolor classes, reference photo packs, technique courses, and paint-along seats. Change any number and the result updates instantly — no sign-up, nothing to install.</p>
+<section class="card" aria-label="Calculator">
+<label for="f0">Buyers per month (entry tier)</label><input id="f0" type="number" min="0" step="1" value="240" inputmode="decimal">
+<label for="f1">Entry-tier price (USD)</label><input id="f1" type="number" min="0" step="0.01" value="15" inputmode="decimal">
+<label for="f2">Mid-tier take rate (% of buyers upgrading)</label><input id="f2" type="number" min="0" step="1" value="30" inputmode="decimal">
+<label for="f3">Mid-tier upgrade price (USD)</label><input id="f3" type="number" min="0" step="0.01" value="39" inputmode="decimal">
+<label for="f4">Premium take rate (% of buyers upgrading)</label><input id="f4" type="number" min="0" step="1" value="10" inputmode="decimal">
+<label for="f5">Premium upgrade price (USD)</label><input id="f5" type="number" min="0" step="0.01" value="79" inputmode="decimal">
+<div class="results" id="results" aria-live="polite"></div>
+<p style="margin-top:18px"><button type="button" onclick="shareResult()">Share my result</button>
+<button type="button" class="secondary" onclick="saveResult()">Save result</button></p>
+<p class="small">Sharing carries your numbers in the link, so whoever opens it sees the same scenario.</p>
+</section>
+<h2>What is the quick answer for watercolor artists?</h2>
+<p>For watercolor artists, a price ladder earns when some buyers happily step up from entry to mid and premium tiers. Enter buyers per month, entry price, mid-tier take rate, mid-tier price, premium take rate, and premium price. The calculator estimates mid-tier and premium buyers, entry revenue, ladder revenue, total gross revenue, and average revenue per buyer.</p>
+<h2>How is it calculated?</h2>
+<p>Mid-tier buyers = monthly buyers × mid-tier take rate, and premium buyers = monthly buyers × premium take rate; upgrade prices are add-on amounts on top of the entry price. Entry revenue = buyers × entry price. Ladder revenue = mid-tier buyers × mid-tier upgrade price + premium buyers × premium upgrade price. Total gross revenue = entry revenue + ladder revenue, before platform fees and refunds. Average revenue per buyer = total gross revenue ÷ monthly buyers.</p>
+<p><strong>Worked example:</strong> With the starting numbers — 240 buyers a month at a $15.00 entry price, 30% upgrading by $39.00 and 10% upgrading by $79.00 — about 72 mid-tier and 24 premium buyers add $4,704.00 of ladder revenue to $3,600.00 of entry revenue, for $8,304.00 gross or $34.60 per buyer.</p>
+<h2>How should watercolor artists use this in real life?</h2>
+<p>Picture a process video shows the wash, edges, and layering decisions behind the finished painting. That is the moment painters deciding whether a class, reference pack, or course matches their level, paper, and pigment budget decide whether an offer feels honest, and it is also where the numbers in this calculator are won or lost. Run the estimate before you commit, then again with your real results afterward. One caution for this niche: skill level, paper and pigment costs, reference-photo rights, and whether feedback is included must be unmistakable.</p>
+<section class="card">
+<h2>Which pro metrics stay locked?</h2>
+<ul class="locked"><li><span class="blur">Pro metric:</span> Tier contents that make each step up feel obvious, not padded</li>
+<li><span class="blur">Pro metric:</span> Upgrade prompts that help buyers choose without pressure tactics</li>
+<li><span class="blur">Pro metric:</span> Price-gap checks that keep the premium tier believable</li></ul>
+<p>Start with the free sample, then unlock the full systems when the numbers say you are ready.</p>
+<p><a class="btn" href="https://ajirich.gumroad.com/l/free-gumroad-profit-formulas?utm_source=s3n_ladder_watercolor&utm_medium=calculator&utm_campaign=batch9">Get the Free Profit Formulas sample</a></p>
+<p class="small">Free Profit Formulas sample: simple formulas for pricing bundles and tiers without guessing. Gumroad handles delivery by email — there is no separate form on this page.</p>
+<p>Ready for the complete toolkit? See the <a href="https://ajirich.gumroad.com/l/ai-creator-business-bundle?utm_source=s3n_ladder_watercolor&utm_medium=calculator&utm_campaign=batch9">creator bundle</a> or the <a href="https://ajirich.gumroad.com/l/ai-creator-vault-club?utm_source=s3n_ladder_watercolor&utm_medium=calculator&utm_campaign=batch9">AI &amp; Creator Vault Club membership</a> on Gumroad.</p>
+</section>
+<h2>Frequently asked questions</h2>
+<h3>Are the tier prices add-ons or full prices?</h3><p>This calculator treats mid and premium prices as upgrade amounts paid on top of the entry price. If your tiers are standalone prices instead, enter the difference between tiers as the upgrade price.</p>
+<h3>What take rates should I assume?</h3><p>Use upgrades divided by entry buyers from your own sales if you have them. For a new ladder, model modest take rates first and treat anything higher as upside to prove with real sales.</p>
+<h3>Why is this gross revenue, not net?</h3><p>Fees and refunds differ by platform and offer, so this page isolates the ladder itself. Compare average revenue per buyer across ladder designs, then apply your real fee and refund rates before deciding.</p>
+<h2>Which related calculators should you try next?</h2>
+<ul>
+<li><a href="../">All Listora creator calculators</a></li>
+<li><a href="../preorder-waitlist-conversion-estimator-for-watercolor-artists/">Preorder Waitlist Conversion Estimator for watercolor artists</a></li>
+<li><a href="../digital-bundle-price-ladder-calculator-for-pottery-teachers/">Digital Bundle Price Ladder Calculator for pottery teachers</a></li>
+<li><a href="../digital-bundle-price-ladder-calculator-for-knitting-creators/">Digital Bundle Price Ladder Calculator for knitting creators</a></li>
+<li><a href="../digital-bundle-price-ladder-calculator-for-language-tutors/">Digital Bundle Price Ladder Calculator for language tutors</a></li>
+<li><a href="../digital-bundle-price-ladder-calculator-for-music-teachers/">Digital Bundle Price Ladder Calculator for music teachers</a></li>
+</ul>
+<footer><p class="small">Built by Listora Creator Tools for creators in the US and Canada. Estimates only, based on the numbers you enter — not a guarantee of income, sales, or platform results.</p></footer>
+</main>
+<div class="sticky"><span>Free sample first:</span><a href="https://ajirich.gumroad.com/l/free-gumroad-profit-formulas?utm_source=s3n_ladder_watercolor&utm_medium=calculator&utm_campaign=batch9">Free Profit Formulas sample</a><button type="button" onclick="shareResult()">Share result</button></div>
+<script>
+const fmt$=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtN=v=>Math.round(v).toLocaleString('en-US');
+function num(id){const el=document.getElementById(id);let v=parseFloat(el.value);if(!isFinite(v)||v<0)v=0;return v;}
+function pct(id){return Math.min(100,num(id))/100;}
+function calc(){
+ const t=document.body.dataset.tool;let out=[];
+ if(t==='preorderwaitlist'){const members=num('f0'),co=pct('f1'),price=num('f2'),fee=pct('f3'),rf=pct('f4'),fixed=num('f5');
+  const buyers=members*co,gross=buyers*price,refunds=gross*rf,net=gross*(1-rf)*(1-fee)-fixed;
+  const perBuyer=price*(1-rf)*(1-fee);
+  out=[['Preorder buyers',fmtN(buyers)],['Gross preorder revenue',fmt$(gross)],['Refund amount',fmt$(refunds)],['Net kept after fees, refunds + launch costs',fmt$(net)],['Revenue per waitlist member',members>0?fmt$(net/members):'$0.00'],['Break-even buyers',perBuyer>0?fmtN(Math.ceil(fixed/perBuyer)):'n/a']];}
+ if(t==='ladder'){const buyers=num('f0'),entry=num('f1'),midTake=pct('f2'),mid=num('f3'),premTake=pct('f4'),prem=num('f5');
+  const midBuyers=buyers*midTake,premBuyers=buyers*premTake;
+  const entryRev=buyers*entry,ladderRev=midBuyers*mid+premBuyers*prem,total=entryRev+ladderRev;
+  out=[['Mid-tier buyers',fmtN(midBuyers)],['Premium buyers',fmtN(premBuyers)],['Entry-tier revenue',fmt$(entryRev)],['Ladder revenue (mid + premium)',fmt$(ladderRev)],['Total gross revenue',fmt$(total)],['Average revenue per buyer',buyers>0?fmt$(total/buyers):'$0.00']];}
+ if(t==='referral'){const referrers=num('f0'),per=num('f1'),co=pct('f2'),price=num('f3'),comm=pct('f4'),rf=pct('f5');
+  const sales=referrers*per*co,gross=sales*price,commission=gross*comm,claw=commission*rf;
+  const netComm=commission*(1-rf),netKept=(gross-commission)*(1-rf);
+  out=[['Referred sales',fmtN(sales)],['Gross referred revenue',fmt$(gross)],['Commission before clawbacks',fmt$(commission)],['Clawback amount',fmt$(claw)],['Net commission paid',fmt$(netComm)],['Net kept after refunds + commission',fmt$(netKept)]];}
+ if(t==='evergreen'){const visitors=num('f0'),co=pct('f1'),price=num('f2'),fee=pct('f3'),rf=pct('f4'),costs=num('f5');
+  const buyers=visitors*co,gross=buyers*price,refunds=gross*rf,net=gross*(1-rf)*(1-fee)-costs;
+  const perBuyer=price*(1-rf)*(1-fee),beBuyers=perBuyer>0?Math.ceil(costs/perBuyer):0;
+  out=[['Buyers per month',fmtN(buyers)],['Gross revenue',fmt$(gross)],['Refund amount',fmt$(refunds)],['Net kept after fees, refunds + costs',fmt$(net)],['Break-even buyers',perBuyer>0?fmtN(beBuyers):'n/a'],['Break-even monthly visitors',perBuyer>0&&co>0?fmtN(Math.ceil(beBuyers/co)):'n/a']];}
+ document.getElementById('results').innerHTML=out.map(x=>'<div class="result"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
+ return out;
+}
+function shareResult(){
+ const params=new URLSearchParams();
+ document.querySelectorAll('input').forEach(i=>params.set(i.id,i.value));
+ const url=location.origin+location.pathname+'?'+params.toString();
+ const text=document.title+' — my numbers: '+calc().map(x=>x[0]+': '+x[1]).join(', ')+' '+url;
+ if(navigator.share){navigator.share({title:document.title,text:text,url:url}).catch(()=>{});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('Result copied — paste it anywhere to share.'));}
+}
+function saveResult(){
+ const lines=[document.title,'',...calc().map(x=>x[0]+': '+x[1]),'',location.href,'Estimates only, not a guarantee.'];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));
+ a.download='calculator-result.txt';a.click();URL.revokeObjectURL(a.href);
+}
+window.addEventListener('DOMContentLoaded',()=>{
+ const q=new URLSearchParams(location.search);
+ document.querySelectorAll('input').forEach(i=>{if(q.has(i.id))i.value=q.get(i.id);i.addEventListener('input',calc);});
+ calc();
+});
+</script>
+</body>
+</html>

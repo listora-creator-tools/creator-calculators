@@ -81,21 +81,20 @@ function num(id){const el=document.getElementById(id);let v=parseFloat(el.value)
 function pct(id){return Math.min(100,num(id))/100;}
 function calc(){
  const t=document.body.dataset.tool;let out=[];
- if(t==='challenge'){const r=num('f0'),fin=pct('f1'),buy=pct('f2'),price=num('f3'),fee=pct('f4'),rf=pct('f5');
-  const finishers=r*fin,buyers=finishers*buy,gross=buyers*price,refunds=gross*rf,net=gross*(1-rf)*(1-fee);
-  out=[['Finishers',fmtN(finishers)],['Estimated buyers',fmtN(buyers)],['Gross revenue',fmt$(gross)],['Refund amount',fmt$(refunds)],['Net kept after fees + refunds',fmt$(net)],['Revenue per registrant',r>0?fmt$(net/r):'$0.00']];}
- if(t==='workshop'){const seats=num('f0'),fill=pct('f1'),price=num('f2'),fixed=num('f3'),variable=num('f4'),fee=pct('f5');
-  const attendees=seats*fill,gross=attendees*price,costs=fixed+variable*attendees;
-  const net=gross*(1-fee)-costs,perSeat=price*(1-fee)-variable;
-  out=[['Expected attendees',fmtN(attendees)],['Gross ticket revenue',fmt$(gross)],['Total costs (fixed + per attendee)',fmt$(costs)],['Net profit after fees + costs',fmt$(net)],['Margin per attendee',attendees>0?fmt$(net/attendees):'$0.00'],['Break-even seats',perSeat>0?fmtN(Math.ceil(fixed/perSeat)):'n/a']];}
- if(t==='upgrade'){const eligible=num('f0'),take=pct('f1'),price=num('f2'),disc=pct('f3'),fee=pct('f4'),rf=pct('f5');
-  const upgraders=eligible*take,gross=upgraders*price*(1-disc),given=upgraders*price*disc;
-  const refunds=gross*rf,net=gross*(1-rf)*(1-fee);
-  out=[['Estimated upgraders',fmtN(upgraders)],['Discounted gross revenue',fmt$(gross)],['Discount given away',fmt$(given)],['Refund amount',fmt$(refunds)],['Net kept after fees + refunds',fmt$(net)],['Revenue per eligible buyer',eligible>0?fmt$(net/eligible):'$0.00']];}
- if(t==='event'){const r=num('f0'),click=pct('f1'),co=pct('f2'),price=num('f3'),fee=pct('f4'),cancel=pct('f5');
-  const visits=r*click,tickets=visits*co,gross=tickets*price;
-  const kept=tickets*(1-cancel),net=gross*(1-cancel)*(1-fee);
-  out=[['Ticket-page visits',fmtN(visits)],['Tickets sold',fmtN(tickets)],['Gross ticket revenue',fmt$(gross)],['Kept tickets after cancellations',fmtN(kept)],['Net kept after fees + cancellations',fmt$(net)],['Revenue per member reached',r>0?fmt$(net/r):'$0.00']];}
+ if(t==='webinar'){const r=num('f0'),show=pct('f1'),buy=pct('f2'),price=num('f3'),fee=pct('f4'),rf=pct('f5');
+  const attendees=r*show,buyers=attendees*buy,gross=buyers*price,refunds=gross*rf,net=gross*(1-rf)*(1-fee);
+  out=[['Live attendees',fmtN(attendees)],['Estimated buyers',fmtN(buyers)],['Gross revenue',fmt$(gross)],['Refund amount',fmt$(refunds)],['Net kept after fees + refunds',fmt$(net)],['Revenue per registrant',r>0?fmt$(net/r):'$0.00']];}
+ if(t==='workbook'){const copies=num('f0'),price=num('f1'),disc=pct('f2'),fee=pct('f3'),rf=pct('f4'),cost=num('f5');
+  const gross=copies*price*(1-disc),refunds=gross*rf,copyCosts=copies*cost;
+  const net=gross*(1-rf)*(1-fee)-copyCosts;
+  out=[['Discounted gross revenue',fmt$(gross)],['Refund amount',fmt$(refunds)],['Total copy costs',fmt$(copyCosts)],['Net profit after fees, refunds + costs',fmt$(net)],['Margin percent',gross>0?(net/gross*100).toFixed(1)+'%':'0.0%'],['Profit per copy',copies>0?fmt$(net/copies):'$0.00']];}
+ if(t==='affiliate'){const clicks=num('f0'),co=pct('f1'),comm=num('f2'),claw=pct('f3'),costs=num('f4'),threshold=num('f5');
+  const sales=clicks*co,gross=sales*comm,clawAmt=gross*claw,net=gross*(1-claw)-costs;
+  const perClick=co*comm*(1-claw);
+  out=[['Estimated sales',fmtN(sales)],['Gross commission',fmt$(gross)],['Clawback amount',fmt$(clawAmt)],['Net monthly commission',fmt$(net)],['Break-even clicks',perClick>0?fmtN(Math.ceil(costs/perClick)):'n/a'],['Months to payout threshold',net>0?(threshold/net).toFixed(1):'n/a']];}
+ if(t==='seasonal'){const launches=num('f0'),aud=num('f1'),co=pct('f2'),price=num('f3'),fee=pct('f4'),rf=pct('f5');
+  const buyers=launches*aud*co,gross=buyers*price,refunds=gross*rf,net=gross*(1-rf)*(1-fee);
+  out=[['Total buyers per year',fmtN(buyers)],['Gross revenue',fmt$(gross)],['Refund amount',fmt$(refunds)],['Net kept after fees + refunds',fmt$(net)],['Net per launch',launches>0?fmt$(net/launches):'$0.00'],['Revenue per person reached',launches*aud>0?fmt$(net/(launches*aud)):'$0.00']];}
  document.getElementById('results').innerHTML=out.map(x=>'<div class="result"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
  return out;
 }
