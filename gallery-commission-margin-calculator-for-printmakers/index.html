@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery Commission Margin Calculator for Printmakers | Listora Creator Tools</title>
+<meta name="description" content="Free gallery commission margin calculator built for printmakers: run the numbers behind linocut prints, screen prints, etchings, and limited-edition print runs before you commit. Instant results, no sign-up.">
+<link rel="canonical" href="https://listora-creator-tools.github.io/creator-calculators/gallery-commission-margin-calculator-for-printmakers/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.65;color:#1c2430;background:#f7f5f0}
+main{max-width:860px;margin:0 auto;padding:28px 20px 110px}h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{font-size:1.35rem;margin-top:1.6em}
+a{color:#6b3df0}.eyebrow{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:#6b3df0}
+.card{background:#fff;border:1px solid #e4ded2;border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 2px 10px rgba(30,25,10,.05)}
+label{display:block;font-weight:600;margin:14px 0 4px}input{width:100%;padding:12px;font-size:17px;border:1px solid #c9c2b2;border-radius:10px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.result{background:#f1ecff;border-radius:12px;padding:14px}.result b{display:block;font-size:1.35rem}.result span{font-size:.9rem;color:#4a4458}
+button,.btn{display:inline-block;background:#6b3df0;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.secondary,button.secondary{background:#fff;color:#6b3df0;border:2px solid #6b3df0}
+.locked li{margin:8px 0}.locked .blur{filter:blur(4px);user-select:none}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#1c2430;color:#fff;padding:12px 16px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:10}
+.sticky a{color:#fff;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.small{font-size:.92rem;color:#5a5468}footer{margin-top:40px}
+@media(max-width:560px){h1{font-size:1.6rem}main{padding:20px 16px 130px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Gallery Commission Margin Calculator for printmakers", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://listora-creator-tools.github.io/creator-calculators/gallery-commission-margin-calculator-for-printmakers/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why count production cost on unsold pieces?", "acceptedAnswer": {"@type": "Answer", "text": "Because you paid to make them before knowing which would sell. If unsold pieces return in sellable condition, treat their cost as inventory rather than loss, but do not ignore it while they sit."}}, {"@type": "Question", "name": "What commission is normal?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single fair rate. Start from margin per piece sold after production and framing, then check the commission still leaves the gallery enough to display and sell your work well."}}, {"@type": "Question", "name": "Does net include my time?", "acceptedAnswer": {"@type": "Answer", "text": "No. It covers production and framing costs only. Compare net with the hours spent making, framing, and delivering before expanding a gallery placement."}}]}]</script>
+</head>
+<body data-tool="gallerymargin">
+<main>
+<p class="eyebrow">Listora Creator Tools · Free calculator</p>
+<h1>Does that gallery commission still leave you margin?</h1>
+<p>A free gallery commission margin calculator for printmakers working with linocut prints, screen prints, etchings, and limited-edition print runs. Change any number and the result updates instantly — no sign-up, nothing to install.</p>
+<section class="card" aria-label="Calculator">
+<label for="f0">Pieces placed in the gallery (pieces)</label><input id="f0" type="number" min="0" step="1" value="30" inputmode="decimal">
+<label for="f1">Sell-through rate (% of pieces that sell)</label><input id="f1" type="number" min="0" step="1" value="70" inputmode="decimal">
+<label for="f2">Retail price per piece (USD)</label><input id="f2" type="number" min="0" step="0.01" value="95" inputmode="decimal">
+<label for="f3">Gallery commission (%)</label><input id="f3" type="number" min="0" step="1" value="40" inputmode="decimal">
+<label for="f4">Production cost per piece placed (USD)</label><input id="f4" type="number" min="0" step="0.01" value="24" inputmode="decimal">
+<label for="f5">Framing and delivery per piece sold (USD)</label><input id="f5" type="number" min="0" step="0.01" value="10" inputmode="decimal">
+<div class="results" id="results" aria-live="polite"></div>
+<p style="margin-top:18px"><button type="button" onclick="shareResult()">Share my result</button>
+<button type="button" class="secondary" onclick="saveResult()">Save result</button></p>
+<p class="small">Sharing carries your numbers in the link, so whoever opens it sees the same scenario.</p>
+</section>
+<h2>What is the quick answer for printmakers?</h2>
+<p>For printmakers, a gallery placement works when your share after commission covers making and framing every piece placed, including unsold work. Enter pieces placed, sell-through rate, retail price, gallery commission, production cost per piece, and framing and delivery per piece sold. The calculator estimates pieces sold, your revenue, costs, net, and break-even sell-through.</p>
+<h2>How is it calculated?</h2>
+<p>Pieces sold = pieces placed × sell-through rate. Your revenue = pieces sold × retail price × (1 − gallery commission rate). Production cost = pieces placed × production cost per piece, because unsold pieces were still made. Framing and delivery = pieces sold × framing per piece sold. Net = your revenue − production cost − framing and delivery, before your time and taxes. Margin per piece sold = net ÷ pieces sold. Break-even sell-through = production cost ÷ (pieces placed × (retail price × (1 − commission rate) − framing per piece sold)).</p>
+<p><strong>Worked example:</strong> With the starting numbers — 30 pieces placed at a $95.00 retail price with 40% gallery commission — a 70% sell-through sells 21 pieces and pays you $1,197.00. After $720.00 of production on every piece placed and $210.00 of framing and delivery, net is $267.00; break-even sell-through is 51.1%.</p>
+<h2>How should printmakers use this in real life?</h2>
+<p>Picture a studio clip shows the ink, paper, and hand-pulled impression behind the finished print. That is the moment collectors and gift buyers deciding whether a print fits their walls, colors, and budget decide whether an offer feels honest, and it is also where the numbers in this calculator are won or lost. Run the estimate before you commit, then again with your real results afterward. One caution for this niche: edition size, paper and ink type, image versus paper dimensions, and framing must be plain before checkout.</p>
+<section class="card">
+<h2>Which pro metrics stay locked?</h2>
+<ul class="locked"><li><span class="blur">Pro metric:</span> Gallery terms that protect margin on slow pieces</li>
+<li><span class="blur">Pro metric:</span> Wall cards and displays that lift sell-through</li>
+<li><span class="blur">Pro metric:</span> Rotation schedules that keep fresh work in front of collectors</li></ul>
+<p>Start with the free sample, then unlock the full systems when the numbers say you are ready.</p>
+<p><a class="btn" href="https://ajirich.gumroad.com/l/free-gumroad-profit-formulas?utm_source=s3n_gallerymargin_print&utm_medium=calculator&utm_campaign=batch12">Get the Free Profit Formulas sample</a></p>
+<p class="small">Free Profit Formulas sample: simple formulas for pricing gallery work without guessing. Gumroad handles delivery by email — there is no separate form on this page.</p>
+<p>Ready for the complete toolkit? See the <a href="https://ajirich.gumroad.com/l/ai-creator-business-bundle?utm_source=s3n_gallerymargin_print&utm_medium=calculator&utm_campaign=batch12">creator bundle</a> or the <a href="https://ajirich.gumroad.com/l/ai-creator-vault-club?utm_source=s3n_gallerymargin_print&utm_medium=calculator&utm_campaign=batch12">AI &amp; Creator Vault Club membership</a> on Gumroad.</p>
+</section>
+<h2>Frequently asked questions</h2>
+<h3>Why count production cost on unsold pieces?</h3><p>Because you paid to make them before knowing which would sell. If unsold pieces return in sellable condition, treat their cost as inventory rather than loss, but do not ignore it while they sit.</p>
+<h3>What commission is normal?</h3><p>There is no single fair rate. Start from margin per piece sold after production and framing, then check the commission still leaves the gallery enough to display and sell your work well.</p>
+<h3>Does net include my time?</h3><p>No. It covers production and framing costs only. Compare net with the hours spent making, framing, and delivering before expanding a gallery placement.</p>
+<h2>Which related calculators should you try next?</h2>
+<ul>
+<li><a href="../">All Listora creator calculators</a></li>
+<li><a href="../open-studio-ticket-estimator-for-printmakers/">Open Studio Ticket Estimator for printmakers</a></li>
+<li><a href="../gallery-commission-margin-calculator-for-bookbinders/">Gallery Commission Margin Calculator for bookbinders</a></li>
+<li><a href="../gallery-commission-margin-calculator-for-basket-weavers/">Gallery Commission Margin Calculator for basket weavers</a></li>
+<li><a href="../gallery-commission-margin-calculator-for-enamel-artists/">Gallery Commission Margin Calculator for enamel artists</a></li>
+<li><a href="../gallery-commission-margin-calculator-for-mosaic-artists/">Gallery Commission Margin Calculator for mosaic artists</a></li>
+</ul>
+<footer><p class="small">Built by Listora Creator Tools for creators in the US and Canada. Estimates only, based on the numbers you enter — not a guarantee of income, sales, or platform results.</p></footer>
+</main>
+<div class="sticky"><span>Free sample first:</span><a href="https://ajirich.gumroad.com/l/free-gumroad-profit-formulas?utm_source=s3n_gallerymargin_print&utm_medium=calculator&utm_campaign=batch12">Free Profit Formulas sample</a><button type="button" onclick="shareResult()">Share result</button></div>
+<script>
+const fmt$=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtN=v=>Math.round(v).toLocaleString('en-US');
+function num(id){const el=document.getElementById(id);let v=parseFloat(el.value);if(!isFinite(v)||v<0)v=0;return v;}
+function pct(id){return Math.min(100,num(id))/100;}
+function calc(){
+ const t=document.body.dataset.tool;let out=[];
+ if(t==='openticket'){const tickets=num('f0'),price=num('f1'),buy=pct('f2'),avg=num('f3'),costs=num('f4'),fee=pct('f5');
+  const ticketRev=tickets*price,buyers=tickets*buy,shopRev=buyers*avg,gross=ticketRev+shopRev;
+  const fees=gross*fee,net=gross-fees-costs,perTicket=(price+buy*avg)*(1-fee);
+  out=[['Ticket revenue',fmt$(ticketRev)],['Shop revenue from buyers',fmt$(shopRev)],['Gross (tickets + shop)',fmt$(gross)],['Payment fees',fmt$(fees)],['Net after fees + event costs',fmt$(net)],['Break-even tickets',perTicket>0?fmtN(Math.ceil(costs/perTicket)):'n/a']];}
+ if(t==='gallerymargin'){const pieces=num('f0'),sell=pct('f1'),price=num('f2'),comm=pct('f3'),prod=num('f4'),frame=num('f5');
+  const sold=pieces*sell,revenue=sold*price*(1-comm),prodCost=pieces*prod,frameCost=sold*frame;
+  const net=revenue-prodCost-frameCost,perSold=price*(1-comm)-frame;
+  out=[['Pieces sold',fmtN(sold)],['Your revenue after commission',fmt$(revenue)],['Production cost (all pieces placed)',fmt$(prodCost)],['Framing and delivery',fmt$(frameCost)],['Net after production + framing',fmt$(net)],['Break-even sell-through',pieces>0&&perSold>0?(prodCost/(pieces*perSold)*100).toFixed(1)+'%':'n/a']];}
+ if(t==='classkit'){const students=num('f0'),kitFee=num('f1'),mat=num('f2'),spare=pct('f3'),pack=num('f4'),fee=pct('f5');
+  const kits=students*(1+spare),revenue=students*kitFee,matCost=kits*mat,packCost=kits*pack;
+  const fees=revenue*fee,net=revenue-matCost-packCost-fees;
+  out=[['Kits prepared (incl. spares)',fmtN(Math.ceil(kits))],['Kit revenue',fmt$(revenue)],['Materials cost',fmt$(matCost)],['Packaging cost',fmt$(packCost)],['Payment fees',fmt$(fees)],['Net after materials, packaging + fees',fmt$(net)]];}
+ if(t==='holidaybundle'){const bundles=num('f0'),price=num('f1'),sell=pct('f2'),prod=num('f3'),pack=num('f4'),fee=pct('f5');
+  const sold=bundles*sell,gross=sold*price,fees=gross*fee,prodCost=bundles*prod,packCost=sold*pack;
+  const net=gross-fees-prodCost-packCost,perSold=price*(1-fee)-pack;
+  out=[['Bundles sold',fmtN(sold)],['Gross revenue',fmt$(gross)],['Payment and platform fees',fmt$(fees)],['Production cost (all bundles)',fmt$(prodCost)],['Net after fees, production + packaging',fmt$(net)],['Break-even sell-through',bundles>0&&perSold>0?(prodCost/(bundles*perSold)*100).toFixed(1)+'%':'n/a']];}
+ document.getElementById('results').innerHTML=out.map(x=>'<div class="result"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
+ return out;
+}
+function shareResult(){
+ const params=new URLSearchParams();
+ document.querySelectorAll('input').forEach(i=>params.set(i.id,i.value));
+ const url=location.origin+location.pathname+'?'+params.toString();
+ const text=document.title+' — my numbers: '+calc().map(x=>x[0]+': '+x[1]).join(', ')+' '+url;
+ if(navigator.share){navigator.share({title:document.title,text:text,url:url}).catch(()=>{});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('Result copied — paste it anywhere to share.'));}
+}
+function saveResult(){
+ const lines=[document.title,'',...calc().map(x=>x[0]+': '+x[1]),'',location.href,'Estimates only, not a guarantee.'];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));
+ a.download='calculator-result.txt';a.click();URL.revokeObjectURL(a.href);
+}
+window.addEventListener('DOMContentLoaded',()=>{
+ const q=new URLSearchParams(location.search);
+ document.querySelectorAll('input').forEach(i=>{if(q.has(i.id))i.value=q.get(i.id);i.addEventListener('input',calc);});
+ calc();
+});
+</script>
+</body>
+</html>
