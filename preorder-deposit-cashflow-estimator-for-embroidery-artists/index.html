@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preorder Deposit Cashflow Estimator for Embroidery Artists | Listora Creator Tools</title>
+<meta name="description" content="Free preorder deposit cashflow estimator built for embroidery artists: run the numbers behind embroidered hoop art, patches, garments, tote bags, and stitch kits before you commit. Instant results, no sign-up.">
+<link rel="canonical" href="https://listora-creator-tools.github.io/creator-calculators/preorder-deposit-cashflow-estimator-for-embroidery-artists/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.65;color:#1c2430;background:#f7f5f0}
+main{max-width:860px;margin:0 auto;padding:28px 20px 110px}h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{font-size:1.35rem;margin-top:1.6em}
+a{color:#6b3df0}.eyebrow{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:#6b3df0}
+.card{background:#fff;border:1px solid #e4ded2;border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 2px 10px rgba(30,25,10,.05)}
+label{display:block;font-weight:600;margin:14px 0 4px}input{width:100%;padding:12px;font-size:17px;border:1px solid #c9c2b2;border-radius:10px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.result{background:#f1ecff;border-radius:12px;padding:14px}.result b{display:block;font-size:1.35rem}.result span{font-size:.9rem;color:#4a4458}
+button,.btn{display:inline-block;background:#6b3df0;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.secondary,button.secondary{background:#fff;color:#6b3df0;border:2px solid #6b3df0}
+.locked li{margin:8px 0}.locked .blur{filter:blur(4px);user-select:none}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#1c2430;color:#fff;padding:12px 16px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:10}
+.sticky a{color:#fff;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.small{font-size:.92rem;color:#5a5468}footer{margin-top:40px}
+@media(max-width:560px){h1{font-size:1.6rem}main{padding:20px 16px 130px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Preorder Deposit Cashflow Estimator for embroidery artists", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://listora-creator-tools.github.io/creator-calculators/preorder-deposit-cashflow-estimator-for-embroidery-artists/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How large should the deposit be?", "acceptedAnswer": {"@type": "Answer", "text": "Large enough to cover materials you must buy before balances arrive, and no larger than buyers will accept for your delivery timeline. The break-even deposit share here is the floor for full upfront coverage."}}, {"@type": "Question", "name": "What about cancellations?", "acceptedAnswer": {"@type": "Answer", "text": "Model them separately: a cancelled preorder can mean refunding a deposit after materials are already bought. State your cancellation terms before collecting deposits."}}, {"@type": "Question", "name": "Does net include my making time?", "acceptedAnswer": {"@type": "Answer", "text": "No. Net here covers production, packaging, shipping, and fees only. Your making and packing hours still come out of gross sales."}}]}]</script>
+</head>
+<body data-tool="preorderdep">
+<main>
+<p class="eyebrow">Listora Creator Tools · Free calculator</p>
+<h1>Will preorder deposits cover your production costs upfront?</h1>
+<p>A free preorder deposit cashflow estimator for embroidery artists working with embroidered hoop art, patches, garments, tote bags, and stitch kits. Change any number and the result updates instantly — no sign-up, nothing to install.</p>
+<section class="card" aria-label="Calculator">
+<label for="f0">Expected preorders (orders)</label><input id="f0" type="number" min="0" step="1" value="50" inputmode="decimal">
+<label for="f1">Price per item (USD)</label><input id="f1" type="number" min="0" step="0.01" value="55" inputmode="decimal">
+<label for="f2">Deposit collected upfront (%)</label><input id="f2" type="number" min="0" step="1" value="40" inputmode="decimal">
+<label for="f3">Production cost per item (USD)</label><input id="f3" type="number" min="0" step="0.01" value="20" inputmode="decimal">
+<label for="f4">Packaging and shipping per item (USD)</label><input id="f4" type="number" min="0" step="0.01" value="7" inputmode="decimal">
+<label for="f5">Payment and platform fees (%)</label><input id="f5" type="number" min="0" step="0.1" value="6" inputmode="decimal">
+<div class="results" id="results" aria-live="polite"></div>
+<p style="margin-top:18px"><button type="button" onclick="shareResult()">Share my result</button>
+<button type="button" class="secondary" onclick="saveResult()">Save result</button></p>
+<p class="small">Sharing carries your numbers in the link, so whoever opens it sees the same scenario.</p>
+</section>
+<h2>What is the quick answer for embroidery artists?</h2>
+<p>For embroidery artists, preorder deposits protect cash flow when upfront deposits cover production, packaging, shipping, and platform fees before balances arrive. Enter expected preorders, price per item, deposit share, production cost, packaging and shipping, and fees. The calculator estimates gross sales, deposits collected, balances due, total costs, net, upfront cash gap, and break-even deposit share.</p>
+<h2>How is it calculated?</h2>
+<p>Gross sales = preorders × price per item. Deposits collected = gross sales × deposit share. Balance due later = gross sales − deposits. Total costs = preorders × (production + packaging and shipping per item). Fees = gross sales × payment and platform rate. Net = gross sales − fees − total costs, before your time and taxes. Upfront cash gap = total costs + fees − deposits collected; a negative gap means deposits already cover costs. Break-even deposit share = (total costs + fees) ÷ gross sales.</p>
+<p><strong>Worked example:</strong> With the starting numbers — 50 preorders at $55.00 with a 40% deposit — deposits collect $1,100.00 upfront and $1,650.00 is due later. After $1,350.00 of production and shipping costs and 6% fees ($165.00), net is $1,235.00; the upfront cash gap is $415.00 and break-even deposit share is 55.1%.</p>
+<h2>How should embroidery artists use this in real life?</h2>
+<p>Picture a stitching clip shows the hoop, thread colors, and final stitches behind the finished piece. That is the moment home, apparel, and gift buyers deciding whether stitched work fits their space, size, and budget decide whether an offer feels honest, and it is also where the numbers in this calculator are won or lost. Run the estimate before you commit, then again with your real results afterward. One caution for this niche: fabric and thread materials, hoop or garment size, and washing guidance must be stated clearly.</p>
+<section class="card">
+<h2>Which pro metrics stay locked?</h2>
+<ul class="locked"><li><span class="blur">Pro metric:</span> Deposit terms buyers accept without hesitation</li>
+<li><span class="blur">Pro metric:</span> Production schedules that keep preorder promises honest</li>
+<li><span class="blur">Pro metric:</span> Balance reminders that collect without chasing</li></ul>
+<p>Start with the free sample, then unlock the full systems when the numbers say you are ready.</p>
+<p><a class="btn" href="https://ajirich.gumroad.com/l/free-faceless-tiktok-prompts?utm_source=s3n_preorderdep_embroidery&utm_medium=calculator&utm_campaign=batch14">Get the Free Faceless TikTok Prompts sample</a></p>
+<p class="small">Free Faceless TikTok Prompts sample: prompts that build a preorder list before you open deposits. Gumroad handles delivery by email — there is no separate form on this page.</p>
+<p>Ready for the complete toolkit? See the <a href="https://ajirich.gumroad.com/l/ai-creator-business-bundle?utm_source=s3n_preorderdep_embroidery&utm_medium=calculator&utm_campaign=batch14">creator bundle</a> or the <a href="https://ajirich.gumroad.com/l/ai-creator-vault-club?utm_source=s3n_preorderdep_embroidery&utm_medium=calculator&utm_campaign=batch14">AI &amp; Creator Vault Club membership</a> on Gumroad.</p>
+</section>
+<h2>Frequently asked questions</h2>
+<h3>How large should the deposit be?</h3><p>Large enough to cover materials you must buy before balances arrive, and no larger than buyers will accept for your delivery timeline. The break-even deposit share here is the floor for full upfront coverage.</p>
+<h3>What about cancellations?</h3><p>Model them separately: a cancelled preorder can mean refunding a deposit after materials are already bought. State your cancellation terms before collecting deposits.</p>
+<h3>Does net include my making time?</h3><p>No. Net here covers production, packaging, shipping, and fees only. Your making and packing hours still come out of gross sales.</p>
+<h2>Which related calculators should you try next?</h2>
+<ul>
+<li><a href="../">All Listora creator calculators</a></li>
+<li><a href="../wholesale-sample-kit-estimator-for-embroidery-artists/">Wholesale Sample Kit Estimator for embroidery artists</a></li>
+<li><a href="../craft-workshop-materials-estimator-for-embroidery-artists/">Craft Workshop Materials Estimator for embroidery artists</a></li>
+<li><a href="../preorder-deposit-cashflow-estimator-for-polymer-clay-artists/">Preorder Deposit Cashflow Estimator for polymer clay artists</a></li>
+<li><a href="../preorder-deposit-cashflow-estimator-for-macrame-artists/">Preorder Deposit Cashflow Estimator for macrame artists</a></li>
+<li><a href="../preorder-deposit-cashflow-estimator-for-quilting-creators/">Preorder Deposit Cashflow Estimator for quilting creators</a></li>
+</ul>
+<footer><p class="small">Built by Listora Creator Tools for creators in the US and Canada. Estimates only, based on the numbers you enter — not a guarantee of income, sales, or platform results.</p></footer>
+</main>
+<div class="sticky"><span>Free sample first:</span><a href="https://ajirich.gumroad.com/l/free-faceless-tiktok-prompts?utm_source=s3n_preorderdep_embroidery&utm_medium=calculator&utm_campaign=batch14">Free Faceless TikTok Prompts sample</a><button type="button" onclick="shareResult()">Share result</button></div>
+<script>
+const fmt$=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtN=v=>Math.round(v).toLocaleString('en-US');
+function num(id){const el=document.getElementById(id);let v=parseFloat(el.value);if(!isFinite(v)||v<0)v=0;return v;}
+function pct(id){return Math.min(100,num(id))/100;}
+function calc(){
+ const t=document.body.dataset.tool;let out=[];
+ if(t==='samplekit'){const kits=num('f0'),kit=num('f1'),ship=num('f2'),conv=pct('f3'),avg=num('f4'),margin=pct('f5');
+  const totalCost=kits*(kit+ship),orders=kits*conv,gross=orders*avg,marginDollars=gross*margin;
+  const net=marginDollars-totalCost;
+  out=[['Wholesale orders',fmtN(orders)],['Gross wholesale revenue',fmt$(gross)],['Margin dollars',fmt$(marginDollars)],['Total kit + shipping cost',fmt$(totalCost)],['Net after kit costs',fmt$(net)],['Break-even conversion',kits>0&&avg>0&&margin>0?(totalCost/(kits*avg*margin)*100).toFixed(1)+'%':'n/a']];}
+ if(t==='workshopmat'){const seats=num('f0'),ticket=num('f1'),fill=pct('f2'),mat=num('f3'),spares=num('f4'),fixed=num('f5');
+  const attendees=seats*fill,revenue=attendees*ticket,matCost=(attendees+spares)*mat;
+  const net=revenue-matCost-fixed,perSeat=ticket-mat;
+  out=[['Attendees',fmtN(attendees)],['Ticket revenue',fmt$(revenue)],['Materials cost (incl. spares)',fmt$(matCost)],['Fixed costs',fmt$(fixed)],['Net after materials + fixed',fmt$(net)],['Break-even fill rate',seats>0&&perSeat>0?((fixed+spares*mat)/(seats*perSeat)*100).toFixed(1)+'%':'n/a']];}
+ if(t==='preorderdep'){const orders=num('f0'),price=num('f1'),dep=pct('f2'),prod=num('f3'),ship=num('f4'),fee=pct('f5');
+  const gross=orders*price,deposits=gross*dep,balance=gross-deposits,costs=orders*(prod+ship),fees=gross*fee;
+  const net=gross-fees-costs,gap=costs+fees-deposits;
+  out=[['Gross sales',fmt$(gross)],['Deposits collected upfront',fmt$(deposits)],['Balance due later',fmt$(balance)],['Total production + shipping costs',fmt$(costs)],['Net after fees + costs',fmt$(net)],['Upfront cash gap',fmt$(gap)],['Break-even deposit share',gross>0?((costs+fees)/gross*100).toFixed(1)+'%':'n/a']];}
+ if(t==='cardfee'){const gross=num('f0'),share=pct('f1'),rate=pct('f2'),fixedFee=num('f3'),tx=num('f4'),booth=num('f5');
+  const cardSales=gross*share,pctFees=cardSales*rate,fixedFees=tx*fixedFee,totalFees=pctFees+fixedFees;
+  const net=gross-totalFees-booth;
+  out=[['Card sales',fmt$(cardSales)],['Percentage fees',fmt$(pctFees)],['Fixed transaction fees',fmt$(fixedFees)],['Total card fees',fmt$(totalFees)],['Effective fee on card sales',cardSales>0?(totalFees/cardSales*100).toFixed(2)+'%':'n/a'],['Net after card fees + booth',fmt$(net)]];}
+ document.getElementById('results').innerHTML=out.map(x=>'<div class="result"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
+ return out;
+}
+function shareResult(){
+ const params=new URLSearchParams();
+ document.querySelectorAll('input').forEach(i=>params.set(i.id,i.value));
+ const url=location.origin+location.pathname+'?'+params.toString();
+ const text=document.title+' — my numbers: '+calc().map(x=>x[0]+': '+x[1]).join(', ')+' '+url;
+ if(navigator.share){navigator.share({title:document.title,text:text,url:url}).catch(()=>{});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('Result copied — paste it anywhere to share.'));}
+}
+function saveResult(){
+ const lines=[document.title,'',...calc().map(x=>x[0]+': '+x[1]),'',location.href,'Estimates only, not a guarantee.'];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));
+ a.download='calculator-result.txt';a.click();URL.revokeObjectURL(a.href);
+}
+window.addEventListener('DOMContentLoaded',()=>{
+ const q=new URLSearchParams(location.search);
+ document.querySelectorAll('input').forEach(i=>{if(q.has(i.id))i.value=q.get(i.id);i.addEventListener('input',calc);});
+ calc();
+});
+</script>
+</body>
+</html>
