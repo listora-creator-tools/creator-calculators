@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Wrap Cost Estimator for Leather Goods Makers | Listora Creator Tools</title>
+<meta name="description" content="Free gift wrap cost estimator built for leather goods makers: run the numbers behind leather wallets, bags, belts, card holders, and leatherworking patterns before you commit. Instant results, no sign-up.">
+<link rel="canonical" href="https://listora-creator-tools.github.io/creator-calculators/gift-wrap-cost-estimator-for-leather-goods-makers/">
+<meta property="og:title" content="Gift Wrap Cost Estimator for Leather Goods Makers | Listora Creator Tools">
+<meta property="og:description" content="Free gift wrap cost estimator built for leather goods makers: run the numbers behind leather wallets, bags, belts, card holders, and leatherworking patterns before you commit. Instant results, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://listora-creator-tools.github.io/creator-calculators/gift-wrap-cost-estimator-for-leather-goods-makers/">
+<meta name="twitter:card" content="summary">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.65;color:#1c2430;background:#f7f5f0}
+main{max-width:860px;margin:0 auto;padding:28px 20px 110px}h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{font-size:1.35rem;margin-top:1.6em}
+a{color:#6b3df0}.eyebrow{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:#6b3df0}
+.card{background:#fff;border:1px solid #e4ded2;border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 2px 10px rgba(30,25,10,.05)}
+label{display:block;font-weight:600;margin:14px 0 4px}input{width:100%;padding:12px;font-size:17px;border:1px solid #c9c2b2;border-radius:10px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.result{background:#f1ecff;border-radius:12px;padding:14px}.result b{display:block;font-size:1.35rem}.result span{font-size:.9rem;color:#4a4458}
+button,.btn{display:inline-block;background:#6b3df0;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.secondary,button.secondary{background:#fff;color:#6b3df0;border:2px solid #6b3df0}
+.locked li{margin:8px 0}.locked .blur{filter:blur(4px);user-select:none}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#1c2430;color:#fff;padding:12px 16px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:10}
+.sticky a{color:#fff;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.small{font-size:.92rem;color:#5a5468}footer{margin-top:40px}
+@media(max-width:560px){h1{font-size:1.6rem}main{padding:20px 16px 130px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Gift Wrap Cost Estimator for leather goods makers", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://listora-creator-tools.github.io/creator-calculators/gift-wrap-cost-estimator-for-leather-goods-makers/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should wrapping time really count as a cost?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if wrapping displaces making, listing, or rest. For leather goods makers selling leather wallets, bags, belts, card holders, and leatherworking patterns, uncounted minutes quietly turn a popular add-on into unpaid evening work, so price the minutes at a rate you would accept from an employer."}}, {"@type": "Question", "name": "What rewrap rate should I plan with?", "acceptedAnswer": {"@type": "Answer", "text": "Use your own damaged, returned, or re-done wraps divided by wrapped orders, then model a worse rate for holiday volume and fragile parcels. Even a small rate repeats the full materials and labour cost."}}, {"@type": "Question", "name": "What costs are still missing here?", "acceptedAnswer": {"@type": "Answer", "text": "Storage for wrap stock, payment fees on the wrap charge, and any extra postage from a larger parcel. Add a per-order allowance to materials if those apply, and recheck margin before advertising gift wrap widely."}}]}]</script>
+</head>
+<body data-tool="giftwrap">
+<main>
+<p class="eyebrow">Listora Creator Tools · Free calculator</p>
+<h1>What does gift wrap really cost leather goods makers?</h1>
+<p>A free gift wrap cost estimator for leather goods makers working with leather wallets, bags, belts, card holders, and leatherworking patterns. Change any number and the result updates instantly — no sign-up, nothing to install.</p>
+<section class="card" aria-label="Calculator">
+<label for="f0">Wrap materials per order (USD)</label><input id="f0" type="number" min="0" step="0.01" value="3.2" inputmode="decimal">
+<label for="f1">Wrapping time per order (minutes)</label><input id="f1" type="number" min="0" step="1" value="10" inputmode="decimal">
+<label for="f2">Your time value (USD per hour)</label><input id="f2" type="number" min="0" step="0.5" value="28" inputmode="decimal">
+<label for="f3">Gift wrap price charged (USD)</label><input id="f3" type="number" min="0" step="0.01" value="9.95" inputmode="decimal">
+<label for="f4">Wrapped orders per month (orders)</label><input id="f4" type="number" min="0" step="1" value="40" inputmode="decimal">
+<label for="f5">Rewrap or damage rate (% of orders)</label><input id="f5" type="number" min="0" step="0.5" value="1" inputmode="decimal">
+<div class="results" id="results" aria-live="polite"></div>
+<p style="margin-top:18px"><button type="button" onclick="shareResult()">Share my result</button>
+<button type="button" class="secondary" onclick="saveResult()">Save result</button></p>
+<p class="small">Sharing carries your numbers in the link, so whoever opens it sees the same scenario.</p>
+</section>
+<h2>What is the quick answer for leather goods makers?</h2>
+<p>For leather goods makers, gift wrap pays only when the wrap price covers materials, wrapping time at an honest hourly rate, and expected rewrap costs on every order. Enter materials, minutes, hourly value, price charged, monthly wrapped orders, and rewrap rate. The calculator estimates labour cost, total cost, margin per order, monthly margin, and break-even wrap price.</p>
+<h2>How is it calculated?</h2>
+<p>Labour cost per order = wrapping minutes divided by 60, times your hourly time value. Direct cost per order = wrap materials plus labour cost. Expected rewrap cost per order = rewrap rate times direct cost, because a damaged wrap repeats materials and time. Total cost per order = direct cost plus expected rewrap cost. Margin per order = gift wrap price charged minus total cost per order. Monthly margin = margin per order times wrapped orders per month. Break-even wrap price = total cost per order. This is an educational estimate from your inputs, not financial advice.</p>
+<p><strong>Worked example:</strong> With the starting numbers — $3.20 of materials and 10 wrapping minutes at $28.00 per hour — labour cost per order is $4.67 and direct cost is $7.87. Expected rewrap cost at 1% is $0.08, for a total cost per order of $7.95. Against a $9.95 wrap price, margin per order is $2.00 and monthly margin across 40 wrapped orders is $80.19; the break-even wrap price is $7.95 and monthly wrap cost is $317.81.</p>
+<h2>How should leather goods makers use this in real life?</h2>
+<p>Picture a close-up clip flexes a finished wallet so the stitching and edge finish show before the order link appears. That is the moment buyers deciding whether a leather piece's hide, stitching, and hardware fit their daily carry decide whether an offer feels honest, and it is also where the numbers in this calculator are won or lost. Run the estimate before you commit, then again with your real results afterward. One caution for this niche: hide type, thickness, hardware material, dimensions, and natural mark variation must be stated plainly.</p>
+<section class="card">
+<h2>Which pro metrics stay locked?</h2>
+<ul class="locked"><li><span class="blur">Pro metric:</span> Wrap tiers that lift basket size without slowing fulfilment</li>
+<li><span class="blur">Pro metric:</span> Seasonal wrap materials bought before peak prices bite</li>
+<li><span class="blur">Pro metric:</span> Photo proof of wrap quality that justifies the charge</li></ul>
+<p>Start with the free sample, then unlock the full systems when the numbers say you are ready.</p>
+<p><a class="btn" href="https://ajirich.gumroad.com/l/free-gumroad-profit-formulas?utm_source=s3n_giftwrap_leather&utm_medium=calculator&utm_campaign=batch18">Get the Free Profit Formulas sample</a></p>
+<p class="small">Free Profit Formulas sample: simple formulas for pricing creator products and offers without guessing. Gumroad handles delivery by email — there is no separate form on this page.</p>
+<p>Ready for the complete toolkit? See the <a href="https://ajirich.gumroad.com/l/ai-creator-business-bundle?utm_source=s3n_giftwrap_leather&utm_medium=calculator&utm_campaign=batch18">creator bundle</a> or the <a href="https://ajirich.gumroad.com/l/ai-creator-vault-club?utm_source=s3n_giftwrap_leather&utm_medium=calculator&utm_campaign=batch18">AI &amp; Creator Vault Club membership</a> on Gumroad.</p>
+</section>
+<h2>Frequently asked questions</h2>
+<h3>Should wrapping time really count as a cost?</h3><p>Yes, if wrapping displaces making, listing, or rest. For leather goods makers selling leather wallets, bags, belts, card holders, and leatherworking patterns, uncounted minutes quietly turn a popular add-on into unpaid evening work, so price the minutes at a rate you would accept from an employer.</p>
+<h3>What rewrap rate should I plan with?</h3><p>Use your own damaged, returned, or re-done wraps divided by wrapped orders, then model a worse rate for holiday volume and fragile parcels. Even a small rate repeats the full materials and labour cost.</p>
+<h3>What costs are still missing here?</h3><p>Storage for wrap stock, payment fees on the wrap charge, and any extra postage from a larger parcel. Add a per-order allowance to materials if those apply, and recheck margin before advertising gift wrap widely.</p>
+<h2>Which related calculators should you try next?</h2>
+<ul>
+<li><a href="../">All Listora creator calculators</a></li>
+<li><a href="../gift-wrap-cost-estimator-for-resin-art-creators/">Gift Wrap Cost Estimator for resin art creators</a></li>
+<li><a href="../gift-wrap-cost-estimator-for-paper-craft-creators/">Gift Wrap Cost Estimator for paper craft creators</a></li>
+<li><a href="../gift-wrap-cost-estimator-for-glass-art-creators/">Gift Wrap Cost Estimator for glass art creators</a></li>
+</ul>
+<footer><p class="small">Built by Listora Creator Tools for creators in the US and Canada. Estimates only, based on the numbers you enter — not a guarantee of income, sales, or platform results, and not tax or financial advice.</p></footer>
+</main>
+<div class="sticky"><span>Free sample first:</span><a href="https://ajirich.gumroad.com/l/free-gumroad-profit-formulas?utm_source=s3n_giftwrap_leather&utm_medium=calculator&utm_campaign=batch18">Free Profit Formulas sample</a><button type="button" onclick="shareResult()">Share result</button></div>
+<script>
+const fmt$=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtN=v=>Math.round(v).toLocaleString('en-US');
+function num(id){const el=document.getElementById(id);let v=parseFloat(el.value);if(!isFinite(v)||v<0)v=0;return v;}
+function pct(id){return Math.min(100,num(id))/100;}
+function calc(){
+ const t=document.body.dataset.tool;let out=[];
+ if(t==='giftwrap'){const mat=num('f0'),mins=num('f1'),rate=num('f2'),price=num('f3'),orders=num('f4'),rewrap=pct('f5');
+  const labour=mins/60*rate,direct=mat+labour,rewrapCost=rewrap*direct,total=direct+rewrapCost,margin=price-total;
+  out=[['Labour cost per order',fmt$(labour)],['Direct cost per order',fmt$(direct)],['Expected rewrap cost per order',fmt$(rewrapCost)],['Total cost per order',fmt$(total)],['Margin per order',fmt$(margin)],['Monthly margin',fmt$(margin*orders)],['Break-even wrap price',fmt$(total)],['Monthly wrap cost',fmt$(total*orders)]];}
+ if(t==='rushfee'){const value=num('f0'),feePct=pct('f1'),hours=num('f2'),rate=num('f3'),expedited=num('f4'),orders=num('f5');
+  const fee=value*feePct,labour=hours*rate,extra=labour+expedited,net=fee-extra;
+  out=[['Rush fee amount',fmt$(fee)],['Extra labour cost',fmt$(labour)],['Total extra cost',fmt$(extra)],['Net per rush order',fmt$(net)],['Monthly net',fmt$(net*orders)],['Break-even rush fee',value>0?(extra/value*100).toFixed(1)+'%':'n/a']];}
+ if(t==='seasonal'){const products=num('f0'),devEach=num('f1'),launch=num('f2'),price=num('f3'),units=num('f4'),fee=pct('f5');
+  const dev=products*devEach,total=dev+launch,gross=price*units,fees=gross*fee,net=gross-fees-total;
+  const netUnit=price*(1-fee),be=netUnit>0?total/netUnit:0;
+  out=[['Development cost',fmt$(dev)],['Total launch cost',fmt$(total)],['Gross revenue',fmt$(gross)],['Fees',fmt$(fees)],['Net after launch costs',fmt$(net)],['Net per unit after fees',fmt$(netUnit)],['Break-even units',netUnit>0?be.toFixed(1):'n/a']];}
+ if(t==='boothfee'){const booth=num('f0'),travel=num('f1'),other=num('f2'),avg=num('f3'),margin=pct('f4'),trans=num('f5');
+  const fixed=booth+travel+other,contrib=avg*margin,be=contrib>0?fixed/contrib:0;
+  out=[['Total fixed cost',fmt$(fixed)],['Contribution per sale',fmt$(contrib)],['Break-even sales',contrib>0?be.toFixed(1):'n/a'],['Break-even revenue',contrib>0?fmt$(be*avg):'n/a'],['Expected revenue',fmt$(trans*avg)],['Expected contribution',fmt$(trans*contrib)],['Expected profit',fmt$(trans*contrib-fixed)]];}
+ document.getElementById('results').innerHTML=out.map(x=>'<div class="result"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
+ return out;
+}
+function shareResult(){
+ const params=new URLSearchParams();
+ document.querySelectorAll('input').forEach(i=>params.set(i.id,i.value));
+ const url=location.origin+location.pathname+'?'+params.toString();
+ const text=document.title+' — my numbers: '+calc().map(x=>x[0]+': '+x[1]).join(', ')+' '+url;
+ if(navigator.share){navigator.share({title:document.title,text:text,url:url}).catch(()=>{});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('Result copied — paste it anywhere to share.'));}
+}
+function saveResult(){
+ const lines=[document.title,'',...calc().map(x=>x[0]+': '+x[1]),'',location.href,'Estimates only, not a guarantee.'];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));
+ a.download='calculator-result.txt';a.click();URL.revokeObjectURL(a.href);
+}
+window.addEventListener('DOMContentLoaded',()=>{
+ const q=new URLSearchParams(location.search);
+ document.querySelectorAll('input').forEach(i=>{if(q.has(i.id))i.value=q.get(i.id);i.addEventListener('input',calc);});
+ calc();
+});
+</script>
+</body>
+</html>
