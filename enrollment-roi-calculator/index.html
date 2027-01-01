@@ -4,105 +4,340 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>24-Hour Enrollment ROI Calculator — Done For You | Listora Creator Tools</title>
-<meta name="description" content="A done-for-you interactive enrollment ROI calculator for coaches, consultants and agency owners selling high-ticket programs. Founding build $299, live in 24 hours.">
+<meta name="description" content="Done-for-you Enrollment ROI Calculator for coaches, consultants and agency owners selling high-ticket programs. Free personalized sample first, founding build $299, live in 24 hours.">
+<link rel="canonical" href="https://listora-creator-tools.github.io/creator-calculators/enrollment-roi-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Listora Creator Tools">
+<meta property="og:title" content="Your buyers are doing the math in their head. Give them a calculator instead.">
+<meta property="og:description" content="Branded Enrollment ROI Calculator, built for you in 24 hours. Free personalized sample before you pay. Founding build $299 (regular $599).">
+<meta property="og:url" content="https://listora-creator-tools.github.io/creator-calculators/enrollment-roi-calculator/">
+<meta property="og:image" content="https://listora-creator-tools.github.io/creator-calculators/enrollment-roi-calculator/og-image.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D Enrollment ROI Calculator dashboard with rising orange bar chart on navy background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="24-Hour Enrollment ROI Calculator — Done For You">
+<meta name="twitter:description" content="Free personalized sample first. Founding build $299, live in 24 hours.">
+<meta name="twitter:image" content="https://listora-creator-tools.github.io/creator-calculators/enrollment-roi-calculator/og-image.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Will this guarantee enrollments?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator makes your offer's math visible with the prospect's own numbers and gives warm prospects a reason to book. Your audience, offer and follow-up still do the heavy lifting. Every page carries an estimates-not-guarantees disclaimer."}},
+{"@type":"Question","name":"Why is the founding price $299?","acceptedAnswer":{"@type":"Answer","text":"Comparable done-for-you funnel builds run $750 to $2,997 and take 1 to 3 weeks; quiz-funnel freelancers charge $250 to $500 for rush work. $299 is a founding rate for a new productized offer in exchange for fast feedback. The scope is the full build and the regular price is $599."}},
+{"@type":"Question","name":"Where are you based?","acceptedAnswer":{"@type":"Answer","text":"Indonesia, working remotely with English-speaking clients. You see a free personalized sample before paying, price and deliverables are in writing before payment, and payment goes through PayPal Business with a receipt."}},
+{"@type":"Question","name":"How fast is delivery?","acceptedAnswer":{"@type":"Answer","text":"Within 24 hours of payment plus your intake answers. The clock starts when both are in; most clients send intake in one 15-minute message."}},
+{"@type":"Question","name":"What if I don't like the sample?","acceptedAnswer":{"@type":"Answer","text":"Then you pay nothing. The free personalized sample exists so you never have to buy blind."}}
+]}
+</script>
 <style>
-:root{--navy:#0b1f3a;--navy2:#122c52;--orange:#f97316;--ink:#16233a;--muted:#5b6b84;--bg:#f6f8fc;--card:#fff;--line:#dbe4f0;--good:#0f766e}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
-.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
-header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:56px 0 64px}
-.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:700;color:#fdba74}
-h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:14px 0 16px}
-.lede{font-size:clamp(16px,2.4vw,20px);color:#d7e3f5;max-width:720px}
-.cta{display:inline-block;background:var(--orange);color:#fff;font-weight:800;text-decoration:none;padding:15px 26px;border-radius:999px;margin-top:26px;box-shadow:0 10px 24px rgba(249,115,22,.35)}
-.cta.secondary{background:transparent;border:2px solid #ffffff66;box-shadow:none;margin-left:10px}
-.price{margin-top:18px;color:#d7e3f5}.price b{color:#fff;font-size:22px}.price s{opacity:.75}
-section{padding:48px 0}h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 14px;color:var(--navy)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.card h3{margin:0 0 8px;color:var(--navy)} .card p{margin:0;color:var(--muted)}
-.math{background:var(--navy);color:#fff;border-radius:20px;padding:30px}
-.math .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:18px}
-.math .n{background:#ffffff14;border:1px solid #ffffff2a;border-radius:14px;padding:16px}
-.math .n b{display:block;font-size:26px}.math .n span{color:#c9d8ef;font-size:13px}
-ol.steps{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-ol.steps li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
-ol.steps li::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;margin-bottom:10px}
-details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
-summary{font-weight:700;color:var(--navy);cursor:pointer}details p{color:var(--muted)}
-.final{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:20px;padding:36px;text-align:center}
-.final p{color:#d7e3f5;max-width:640px;margin:10px auto 0}
-footer{padding:28px 0 44px;color:var(--muted);font-size:13px}
-.tag{display:inline-block;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+:root{--navy:#0b1f3a;--navy2:#122c52;--deep:#071428;--orange:#f97316;--orange-d:#c2410c;--ink:#16233a;--muted:#4c5d76;--bg:#f6f8fc;--card:#fff;--line:#dbe4f0;--good:#0f766e;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:var(--orange-d)}:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px 16px;z-index:99}
+/* sticky bar */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(7,20,40,.94);backdrop-filter:blur(8px);color:#fff}
+.topbar .wrap{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px}
+.brand{font-weight:800;letter-spacing:.02em}.brand span{color:#fdba74}
+.topbar nav{margin-left:auto;display:flex;gap:18px;align-items:center}
+.topbar nav a{color:#d7e3f5;text-decoration:none;font-size:14px;font-weight:600}
+.topbar nav a:hover{color:#fff}
+.btn{display:inline-block;background:var(--orange);color:#fff!important;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px;box-shadow:0 10px 24px rgba(249,115,22,.35);transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(249,115,22,.45)}
+.btn.small{padding:9px 18px;font-size:14px}
+.btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.55);box-shadow:none}
+.btn.dark{background:var(--navy)}
+/* hero */
+header{background:radial-gradient(900px 500px at 85% 10%,#1d4276 0%,transparent 60%),linear-gradient(135deg,var(--deep),var(--navy2));color:#fff;padding:64px 0 72px;overflow:hidden}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:800;color:#fdba74}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.07;margin:14px 0 16px;letter-spacing:-.01em}
+h1 .hl{color:#fb923c}
+.lede{font-size:clamp(16px,2.2vw,19px);color:#d7e3f5;max-width:600px;margin:0}
+.hero-ctas{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.price-line{margin-top:18px;color:#c9d8ef;font-size:15px}.price-line b{color:#fff;font-size:20px}.price-line s{opacity:.7}
+.hero-img{width:100%;height:auto;border-radius:20px;box-shadow:0 30px 60px rgba(0,0,0,.45);display:block}
+/* trust bar */
+.trust{background:#fff;border-bottom:1px solid var(--line)}
+.trust .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;padding-top:18px;padding-bottom:18px}
+.trust div{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.trust b{color:var(--navy);display:block;font-size:15px}
+.tick{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#fff7ed;color:var(--orange-d);display:grid;place-items:center;font-weight:900;font-size:13px;margin-top:2px}
+section{padding:60px 0}
+.tag{display:inline-block;background:#fff7ed;color:var(--orange-d);border:1px solid #fed7aa;border-radius:999px;padding:4px 14px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.15;margin:14px 0 14px;color:var(--navy);letter-spacing:-.01em}
+.sub{color:var(--muted);max-width:760px;font-size:17px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 4px 14px rgba(11,31,58,.05)}
+.card h3{margin:0 0 8px;color:var(--navy);font-size:18px}.card p{margin:0;color:var(--muted)}
+.card .ic{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fdba74;display:grid;place-items:center;font-weight:900;font-size:19px;margin-bottom:14px}
+.pain{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:28px}
+.pain .card{border-left:5px solid var(--orange)}
+.quote{font-size:20px;font-weight:700;color:var(--navy)}
+/* math / animated demo */
+.math{background:linear-gradient(135deg,var(--deep),var(--navy2));color:#fff;border-radius:24px;padding:36px;margin-top:30px}
+.math h3{margin:0 0 8px;font-size:24px}
+.math p{color:#c9d8ef;margin:0;max-width:820px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:170px;margin:30px 0 6px;border-bottom:2px solid rgba(255,255,255,.25);padding:0 4px}
+.bar{flex:1;border-radius:10px 10px 0 0;background:linear-gradient(180deg,#60a5fa,#2563eb);height:8%;transition:height 1.2s cubic-bezier(.22,1,.36,1)}
+.bar.hot{background:linear-gradient(180deg,#fdba74,var(--orange))}
+.bar-labels{display:flex;gap:14px;padding:8px 4px 0;color:#c9d8ef;font-size:12px}
+.bar-labels span{flex:1;text-align:center}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:26px}
+.num{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:18px}
+.num b{display:block;font-size:30px;line-height:1.1}
+.num span{color:#c9d8ef;font-size:13px}
+.demo-frame{margin-top:28px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 16px 40px rgba(11,31,58,.10)}
+.demo-frame iframe{width:100%;height:640px;border:0;display:block}
+.demo-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 18px;background:#fff;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.video-wrap{position:relative;width:min(360px,100%);margin:28px auto 0}
+video.promo{width:100%;aspect-ratio:9/16;border-radius:20px;display:block;background:var(--deep);box-shadow:0 24px 50px rgba(11,31,58,.25)}
+.play-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--orange);color:#fff;border:0;font:inherit;font-weight:800;padding:14px 24px;border-radius:999px;cursor:pointer;box-shadow:0 14px 30px rgba(249,115,22,.45)}
+/* comparison */
+.table-wrap{overflow-x:auto;margin-top:28px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--navy);color:#fff}
+tbody th{color:var(--navy)}
+td.hl,th.hl{background:#fff7ed;font-weight:700}
+tr:last-child td,tr:last-child th{border-bottom:0}
+.src{font-size:13px;color:var(--muted);margin-top:12px}
+/* process */
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px}
+ol.steps li{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+ol.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:900;margin-bottom:12px}
+ol.steps h3{margin:0 0 6px;color:var(--navy)}ol.steps p{margin:0;color:var(--muted)}
+/* pricing */
+.pricing{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:28px;align-items:stretch}
+.price-card{background:linear-gradient(135deg,var(--deep),var(--navy2));color:#fff;border-radius:24px;padding:36px}
+.price-card .amount{font-size:64px;font-weight:900;line-height:1}
+.price-card .amount s{font-size:28px;color:#93a9c9;font-weight:700}
+.price-card ul{list-style:none;padding:0;margin:22px 0}
+.price-card li{padding:7px 0 7px 30px;position:relative;color:#d7e3f5}
+.price-card li::before{content:"✓";position:absolute;left:0;color:#fb923c;font-weight:900}
+.why{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px}
+.why h3{margin-top:0;color:var(--navy)}.why p{color:var(--muted)}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:10px}
+summary{font-weight:800;color:var(--navy);cursor:pointer;font-size:16px}
+details p{color:var(--muted);margin:10px 0 0}
+.final{background:radial-gradient(700px 380px at 50% 0%,#1d4276 0%,transparent 65%),linear-gradient(135deg,var(--deep),var(--navy2));color:#fff;border-radius:24px;padding:48px 32px;text-align:center}
+.final h2{color:#fff}.final p{color:#d7e3f5;max-width:640px;margin:0 auto}
+footer{padding:30px 0 110px;color:var(--muted);font-size:13px}
+.mobile-cta{display:none}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .pricing{grid-template-columns:1fr}
+  .topbar nav a:not(.btn){display:none}
+  .demo-frame iframe{height:560px}
+  .mobile-cta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:rgba(7,20,40,.96);border-radius:999px;padding:8px 8px 8px 18px;align-items:center;gap:10px;box-shadow:0 16px 36px rgba(0,0,0,.35);color:#fff;font-size:14px}
+  .mobile-cta b{white-space:nowrap}
+  .mobile-cta .btn{margin-left:auto;padding:11px 18px;font-size:14px;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}.btn{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<div class="eyebrow">Listora Creator Tools · Done-for-you build</div>
-<h1>Your buyers are doing the math in their head. Give them a calculator instead.</h1>
-<p class="lede">A branded, interactive <b>Enrollment ROI Calculator</b> for coaches, consultants and agency owners selling high-ticket programs and cohorts — built for you, live within 24 hours, so prospects can run their own numbers before they ever get on a call with you.</p>
-<a class="cta" href="https://www.instagram.com/listoratools/">DM “calculator” to start</a>
-<a class="cta secondary" href="demo.html">Try the live demo</a>
-<p class="price">Founding build <b>$299</b> <s>regular $599</s> · one-time, paid upfront via PayPal Business · free personalized sample before you pay</p>
-</div></header>
-
-<section><div class="wrap">
-<span class="tag">Why it works</span>
-<h2>“Is it worth it?” is the objection. Numbers answer it better than adjectives.</h2>
-<p style="color:var(--muted);max-width:760px">Your prospect already has an audience, a price and a launch date. What they don't have is a clear picture of break-even enrollments, cash collected in the first 30 days with payment plans, and what a 1% vs 2% conversion rate actually means in revenue. Your calculator shows them — with your branding, your price, your capacity — and every result ends at your application or booking link.</p>
-<div class="math">
-<h2 style="color:#fff">One worked example</h2>
-<p style="color:#d7e3f5;margin:0">2,000-person audience · 2% conversion · $3,000 program · 30-seat cap · $6,000 launch cost · 5% refund allowance · 60% pay in full, rest over 4 installments. Illustrative math, not a promise — your buyers plug in their own numbers.</p>
-<div class="nums">
-<div class="n"><b>30</b><span>enrollments (capacity-capped)</span></div>
-<div class="n"><b>$85,500</b><span>contracted revenue after refund allowance</span></div>
-<div class="n"><b>$59,850</b><span>cash collected in first 30 days</span></div>
-<div class="n"><b>3 clients</b><span>to break even on launch cost</span></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap">
+<div class="brand">Listora <span>Creator Tools</span></div>
+<nav aria-label="Page">
+<a href="#demo">Live demo</a><a href="#included">What's included</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+<a class="btn small" href="https://www.instagram.com/listoratools/">DM “calculator”</a>
+</nav>
 </div></div>
+
+<header><div class="wrap"><div class="hero">
+<div>
+<div class="eyebrow">Done-for-you · Live in 24 hours</div>
+<h1>Your buyers are doing the math in their head. <span class="hl">Give them a calculator instead.</span></h1>
+<p class="lede">A branded, interactive <strong>Enrollment ROI Calculator</strong> for coaches, consultants and agency owners selling high-ticket programs and cohorts — so prospects run their own numbers and see break-even before they ever get on a call with you.</p>
+<div class="hero-ctas">
+<a class="btn" href="https://www.instagram.com/listoratools/">Get my free sample</a>
+<a class="btn ghost" href="#demo">Try the live demo</a>
+</div>
+<p class="price-line">Founding build <b>$299</b> <s>regular $599</s> · one-time · free personalized sample before you pay</p>
+</div>
+<div>
+<img class="hero-img" src="hero.svg" width="1600" height="914" alt="3D glass Enrollment ROI Calculator dashboard with rising orange bar chart, sliders and result cards on a navy background" fetchpriority="high">
+</div>
+</div></div></header>
+
+<div class="trust"><div class="wrap">
+<div><span class="tick" aria-hidden="true">✓</span><span><b>Sample first, pay second</b>See it with your name and price before spending a dollar.</span></div>
+<div><span class="tick" aria-hidden="true">✓</span><span><b>Live in 24 hours</b>From payment + intake to a page you can link everywhere.</span></div>
+<div><span class="tick" aria-hidden="true">✓</span><span><b>PayPal Business</b>Terms in writing before payment, receipt included.</span></div>
+<div><span class="tick" aria-hidden="true">✓</span><span><b>Revision included</b>One minor revision round within 7 days of delivery.</span></div>
+</div></div>
+
+<main id="main">
+<section><div class="wrap">
+<span class="tag">The silent objection</span>
+<h2>High-ticket prospects rarely say “too expensive.” They stall on “will the math work for me?”</h2>
+<p class="sub">They already have an audience, a price point and a launch date. What they can't see is whether <em>their</em> numbers clear break-even — so they book nothing, reply “let me think about it,” and your enrollment window closes around them.</p>
+<div class="pain">
+<div class="card"><p class="quote">“How many clients do I actually need?”</p><p>Break-even enrollments, answered with their own audience size, conversion rate and price — not your promises.</p></div>
+<div class="card"><p class="quote">“Payment plans sound nice, but what cash lands?”</p><p>Cash collected in the first 30 days vs. total contracted revenue, with pay-in-full mix and installments modeled.</p></div>
+<div class="card"><p class="quote">“What if conversion is lower than I hope?”</p><p>Conservative / base / stretch scenarios and a sensitivity table, so the downside is visible — and usually survivable.</p></div>
+</div>
+
+<div class="math" aria-label="Worked example">
+<h3>One worked example, run through the real calculator</h3>
+<p>2,000-person audience · 2% conversion · $3,000 program · 30-seat cap · $6,000 launch cost · 5% refund allowance · 60% pay in full, rest over 4 installments. Illustrative math, not a promise — your buyers plug in their own numbers.</p>
+<div class="bars" id="bars" aria-hidden="true">
+<div class="bar" data-h="12"></div><div class="bar" data-h="22"></div><div class="bar" data-h="34"></div><div class="bar" data-h="48"></div><div class="bar" data-h="64"></div><div class="bar hot" data-h="84"></div><div class="bar hot" data-h="100"></div>
+</div>
+<div class="bar-labels" aria-hidden="true"><span>0.5× conv.</span><span></span><span>1× conv.</span><span></span><span>1.5× conv.</span><span></span><span>2× conv.</span></div>
+<div class="nums">
+<div class="num"><b><span data-count="30">30</span></b><span>enrollments (capacity-capped)</span></div>
+<div class="num"><b>$<span data-count="85500">85,500</span></b><span>contracted revenue after refund allowance</span></div>
+<div class="num"><b>$<span data-count="59850">59,850</span></b><span>cash collected in first 30 days</span></div>
+<div class="num"><b><span data-count="3">3</span> clients</b><span>to break even on launch cost</span></div>
+</div>
+</div>
+</div></section>
+
+<section id="demo" style="padding-top:0"><div class="wrap">
+<span class="tag">Live demo</span>
+<h2>Don't take our word for it. Move the sliders.</h2>
+<p class="sub">This is the actual calculator format your buyers get, running right here with a clearly-labeled fictional sample coach. Change the audience, price and conversion rate — watch break-even, 30-day cash and scenarios update instantly.</p>
+<div class="demo-frame">
+<iframe src="demo.html" title="Live demo of the Enrollment ROI Calculator" loading="lazy"></iframe>
+<div class="demo-bar"><span>Sample data only — your build ships with your branding, price, capacity and CTA link.</span><a class="btn small dark" href="demo.html" target="_blank" rel="noopener">Open full demo</a></div>
+</div>
+<div class="video-wrap"><video class="promo" id="promoVideo" poster="poster.svg" controls preload="none" playsinline aria-label="20 second video: how the Enrollment ROI Calculator answers your buyers' math"></video><button class="play-btn" id="playBtn" type="button" aria-label="Play 20 second video">▶ Play video · 0:20</button></div>
+</div></section>
+
+<section id="included" style="padding-top:0"><div class="wrap">
+<span class="tag">What's included</span>
+<h2>Everything in the founding build</h2>
+<p class="sub">One narrow, finished asset — not a course, not a template you still have to build, not another subscription.</p>
+<div class="grid">
+<div class="card"><div class="ic" aria-hidden="true">%</div><h3>Branded calculator page</h3><p>Your name, colors, program price, capacity and CTA. Mobile-first, fast, no plugins. Scenarios, sensitivity table, break-even and payment-plan cash math built in. Results can be copied, printed to PDF, or shared as a link that reopens with their exact inputs.</p></div>
+<div class="card"><div class="ic" aria-hidden="true">Aa</div><h3>Landing copy</h3><p>Headline, subheadline and framing copy written for your offer and audience, so the page sells the click instead of just hosting a widget.</p></div>
+<div class="card"><div class="ic" aria-hidden="true">5×</div><h3>5 follow-up scripts</h3><p>DM/email scripts for people who ran their numbers but didn't book — soft check-in, numbers sanity-check, objection nudge, deadline and last call. Each under 80 words, in your voice.</p></div>
+<div class="card"><div class="ic" aria-hidden="true">@</div><h3>Lead capture — your list</h3><p>“Email me my breakdown” wired to your own Formspree, Tally or ConvertKit endpoint. Leads go to your account, never ours. No endpoint yet? The button honestly copies the breakdown instead of pretending to send.</p></div>
+<div class="card"><div class="ic" aria-hidden="true">↗</div><h3>Link &amp; embed instructions</h3><p>Plain-English guide for your bio link, Linktree, emails and posts, plus an iframe embed snippet for your own site. One self-contained page, hostable anywhere.</p></div>
+<div class="card"><div class="ic" aria-hidden="true">✓</div><h3>One revision round</h3><p>One round of minor fixes within 7 days — copy tweaks, preset numbers, colors, CTA link. Bigger changes are quoted before any work starts.</p></div>
+</div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
-<span class="tag">What you get</span>
-<h2>Everything included in the founding build</h2>
-<div class="grid">
-<div class="card"><h3>Branded calculator page</h3><p>Your name, colors, program price, capacity and CTA. Mobile-first, fast, no plugins. Conservative / base / stretch scenarios, sensitivity table, break-even and payment-plan cash math built in.</p></div>
-<div class="card"><h3>Landing copy</h3><p>Headline, subheadline and framing copy written for your offer, so the page sells the click instead of just hosting a widget.</p></div>
-<div class="card"><h3>5 follow-up scripts</h3><p>DM/email scripts for people who ran their numbers but didn't book — written to reference their result, not blast a generic pitch.</p></div>
-<div class="card"><h3>Lead capture, your list</h3><p>“Email me my breakdown” wired to your own form endpoint. Your leads go to your list, never ours. No endpoint yet? The page falls back to copy/share, honestly labeled.</p></div>
-<div class="card"><h3>Link &amp; embed instructions</h3><p>Step-by-step for your bio link, Linktree, emails and posts, plus an iframe embed snippet if you want it inside your own site.</p></div>
-<div class="card"><h3>One revision round</h3><p>One minor revision within 7 days of delivery — copy tweaks, preset numbers, colors. Bigger changes quoted before any work starts.</p></div>
-</div>
+<span class="tag">Honest comparison</span>
+<h2>Your three real options</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col"></th><th scope="col">DIY spreadsheet / PDF</th><th scope="col">Freelancer or agency build</th><th scope="col" class="hl">Founding build (this page)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Cost</th><td>“Free” — plus your weekend</td><td>$750–$2,997 typical done-for-you range</td><td class="hl">$299 founding (regular $599)</td></tr>
+<tr><th scope="row">Time to live</th><td>Whenever you finish it</td><td>3–5 days to 1–3 weeks; rush fees extra</td><td class="hl">24 hours after payment + intake</td></tr>
+<tr><th scope="row">Buyer experience</th><td>Static file, no scenarios, no capture</td><td>Good — if the scope survives revisions</td><td class="hl">Interactive scenarios, sensitivity, cash-vs-contracted, copy/print/share</td></tr>
+<tr><th scope="row">Copy + follow-up</th><td>You write it</td><td>Often a separate $500+ copy fee</td><td class="hl">Landing copy + 5 scripts included</td></tr>
+<tr><th scope="row">Risk before paying</th><td>Your time</td><td>Deposit before you see anything</td><td class="hl">Free personalized sample first — pay only if it lands</td></tr>
+</tbody></table></div>
+<p class="src">Market ranges from public listings checked January 2027: done-for-you lead-magnet/funnel builds $750–$2,997, productized ROI-calculator builds from €990 / £795, quiz-funnel freelancers $250–$500 with rush fees. Your mileage varies — the point is the founding price sits at the credible low end, not below it.</p>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
 <span class="tag">How it works</span>
 <h2>Sample first. Pay second. Live in 24 hours.</h2>
 <ol class="steps">
-<li><h3>Free personalized sample</h3><p>We mock up the calculator with your program name, price and launch date. You see exactly what you'd be buying before paying anything.</p></li>
-<li><h3>Short intake</h3><p>Eight quick questions in one message: branding, CTA link, capacity, payment-plan terms, form endpoint if you have one.</p></li>
-<li><h3>$299 founding payment</h3><p>One-time via PayPal Business (the payment page shows the name Moch Fazriansyah). Price and deliverables in writing before payment.</p></li>
-<li><h3>Delivered in 24 hours</h3><p>Full build live within 24 hours of payment + intake, with scripts and link instructions, ready for your enrollment window.</p></li>
+<li><h3>Free personalized sample</h3><p>DM “calculator” and we mock up the calculator with your program name, price and launch date. Judge it on sight, not on a pitch.</p></li>
+<li><h3>Short intake</h3><p>Eight quick questions in one message — branding, CTA link, capacity, payment-plan terms, form endpoint if you have one. About 15 minutes.</p></li>
+<li><h3>$299 founding payment</h3><p>One-time via PayPal Business; the payment page shows the name Moch Fazriansyah. Price and deliverables in writing before you pay.</p></li>
+<li><h3>Delivered in 24 hours</h3><p>Full build live within 24 hours of payment + intake, with scripts and link instructions — ready while your enrollment window is open.</p></li>
 </ol>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap">
+<section id="pricing" style="padding-top:0"><div class="wrap">
+<span class="tag">Pricing</span>
+<h2>Founding price, with the reason stated plainly</h2>
+<div class="pricing">
+<div class="price-card">
+<div class="eyebrow">24-Hour Enrollment ROI Calculator</div>
+<p class="amount">$299 <s>$599</s></p>
+<p style="color:#c9d8ef;margin:8px 0 0">One-time, paid upfront. No subscription, no retainer, no revenue share.</p>
+<ul>
+<li>Branded calculator page with scenarios + sensitivity</li>
+<li>Landing copy written for your offer</li>
+<li>5 DM/email follow-up scripts</li>
+<li>Lead capture wired to your own endpoint</li>
+<li>Link &amp; embed instructions</li>
+<li>1 minor revision round within 7 days</li>
+<li>Free personalized sample before you pay</li>
+</ul>
+<a class="btn" href="https://www.instagram.com/listoratools/">DM “calculator” to start</a>
+<p style="color:#93a9c9;font-size:13px;margin:16px 0 0">Payment via PayPal Business (paypal.me/creatorprofittools) after you approve the sample direction.</p>
+</div>
+<div class="why">
+<h3>Why $299 — and why it won't stay there</h3>
+<p>This is a new, productized offer. Founding clients get the low-end price in exchange for fast feedback and permission to ask for a testimonial if they're happy — never required, never invented.</p>
+<p>The scope is deliberately narrow — one calculator, one page, one offer — which is how 24-hour delivery works without cutting corners. When founding slots close, the same build is $599, still below the $750+ done-for-you range.</p>
+<p><strong style="color:var(--navy)">What we won't do:</strong> promise enrollments, invent testimonials, or inflate default numbers. The calculator shows estimates from your buyers' own inputs, and the page says so. Traffic is yours; this converts attention you already have.</p>
+</div>
+</div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
 <span class="tag">FAQ</span>
 <h2>Straight answers</h2>
-<details><summary>Will this guarantee enrollments?</summary><p>No — and be suspicious of anyone who promises that. The calculator makes your offer's math visible and gives warm prospects a reason to book. Your audience, offer and follow-up still do the heavy lifting. Every page carries an estimates-not-guarantees disclaimer.</p></details>
-<details><summary>Why is the founding price $299?</summary><p>Comparable done-for-you funnel builds run $750–$2,997, and quiz-funnel freelancers charge $250–$500 for rush work. $299 is a founding rate while we build the first case studies — the scope is the full build, and the regular price is $599.</p></details>
-<details><summary>Where are you based?</summary><p>Indonesia, working remotely with English-speaking clients. That's part of how the founding price works without cutting scope. You see a free sample before paying, terms are in writing, and payment goes through PayPal Business with a receipt.</p></details>
-<details><summary>What do you need from me?</summary><p>Your program name and price, capacity, launch dates, brand colors, the link buyers should land on (application, booking or checkout), payment-plan terms if you offer them, and a form endpoint if you want email capture. Eight questions, one message.</p></details>
-<details><summary>How fast, really?</summary><p>Within 24 hours of payment plus your intake answers. If your cohort starts this week, that's the point — the calculator is built to be used during enrollment, not after it.</p></details>
+<details><summary>Will this guarantee enrollments?</summary><p>No — and be suspicious of anyone who promises that. The calculator removes the #1 silent objection (“does the math work for me?”) using the prospect's own numbers, and the 5 scripts help you follow up with people who engaged. Your offer, audience and follow-up still do the heavy lifting. Every page carries an estimates-not-guarantees disclaimer.</p></details>
+<details><summary>Why is the founding price $299?</summary><p>Comparable done-for-you builds run $750–$2,997 over 1–3 weeks; quiz-funnel freelancers charge $250–$500 for rush work. $299 is a founding rate while we earn the first case studies — full scope, regular price $599.</p></details>
+<details><summary>Where are you based?</summary><p>Indonesia, working remotely with English-speaking clients — part of how the founding price works without cutting scope. Protect yourself three ways: free sample before paying, terms in writing before payment, and PayPal Business with a receipt.</p></details>
+<details><summary>What do you need from me?</summary><p>Program name and price, who it's for, your booking/application link, brand colors, any default numbers you prefer, anything we must not say, and optionally your form endpoint for email capture. Eight questions, one message, roughly 15 minutes.</p></details>
+<details><summary>Do I need new software?</summary><p>No. You get one self-contained page you can link from your bio, emails and posts, or embed via iframe. Your booking/checkout stays yours, and optional email capture uses your own endpoint — your list stays yours.</p></details>
+<details><summary>What if I don't like the sample?</summary><p>Then you pay nothing and we part ways. The sample exists so you never buy blind.</p></details>
+<details><summary>How fast, really?</summary><p>Within 24 hours of payment plus intake answers. If your cohort enrolls this month, that's the point — the calculator does its work while prospects are deciding, not after the window closes.</p></details>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
 <div class="final">
-<h2 style="color:#fff">See your sample before you spend a dollar</h2>
-<p>DM “calculator” on Instagram and we'll mock up your program's numbers first. If the sample doesn't convince you, you've lost nothing.</p>
-<a class="cta" href="https://www.instagram.com/listoratools/">DM @listoratools on Instagram</a>
-<p style="font-size:13px">Founding build $299 (regular $599) · PayPal Business · 24-hour delivery after payment + intake</p>
+<h2>See your sample before you spend a dollar</h2>
+<p>DM “calculator” on Instagram and we'll mock up your program's numbers first. If the sample doesn't convince you, you've lost nothing but a minute.</p>
+<p style="margin-top:26px"><a class="btn" href="https://www.instagram.com/listoratools/">DM @listoratools on Instagram</a></p>
+<p style="font-size:13px;color:#93a9c9;margin-top:16px">Founding build $299 (regular $599) · PayPal Business · 24-hour delivery after payment + intake</p>
 </div>
 </div></section>
+</main>
 
-<footer><div class="wrap">Listora Creator Tools · Enrollment ROI Calculator is a done-for-you build service. Calculator outputs are illustrative estimates based on user inputs, not guarantees of enrollment or revenue.</div></footer>
+<footer><div class="wrap">Listora Creator Tools · The Enrollment ROI Calculator is a done-for-you build service. Calculator outputs are illustrative estimates based on user inputs, not guarantees of enrollment or revenue. Demo data is fictional and labeled as a sample.</div></footer>
+
+<div class="mobile-cta"><span>Free sample first · <b>$299 founding</b></span><a class="btn" href="https://www.instagram.com/listoratools/">DM “calculator”</a></div>
+
+<script>
+(function(){
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function animate(){
+    document.querySelectorAll(".bar").forEach(function(b){b.style.height=b.dataset.h+"%";});
+    document.querySelectorAll("[data-count]").forEach(function(el){
+      var target=parseInt(el.dataset.count,10);
+      if(reduce){el.textContent=target.toLocaleString("en-US");return;}
+      var start=null,dur=1300;
+      function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/dur,1);var e=1-Math.pow(1-p,3);
+        el.textContent=Math.round(target*e).toLocaleString("en-US");
+        if(p<1)requestAnimationFrame(step);}
+      requestAnimationFrame(step);
+    });
+  }
+  var math=document.querySelector(".math");
+  if("IntersectionObserver" in window&&math){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){animate();io.disconnect();}});},{threshold:.35});
+    io.observe(math);
+  }else{animate();}
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById("playBtn"),vid=document.getElementById("promoVideo");
+  if(!btn||!vid)return;
+  btn.addEventListener("click",function(){
+    btn.textContent="Loading…";btn.disabled=true;
+    fetch("video-data.txt").then(function(r){return r.text();}).then(function(b64){
+      var bin=atob(b64.trim()),bytes=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+      vid.src=URL.createObjectURL(new Blob([bytes],{type:"video/mp4"}));
+      btn.remove();vid.play();
+    }).catch(function(){btn.textContent="Video failed to load — tap to retry";btn.disabled=false;});
+  });
+})();
+</script>
 </body>
 </html>
