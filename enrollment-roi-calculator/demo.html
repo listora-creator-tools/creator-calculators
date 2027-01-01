@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample — Enrollment ROI Calculator</title>
+<meta name="description" content="Sample/example Enrollment ROI Calculator for a fictional coach. Estimates only, not a guarantee.">
+<style>
+  :root{
+    --navy:#0b1c38; --navy2:#173763; --accent:#ff7a1a; --accent-d:#d95f06;
+    --bg:#eef2f8; --card:#ffffff; --ink:#14233d; --muted:#52637c; --line:#dbe4f0;
+    --green:#087f5b; --green-bg:#e6f6ef; --amber:#9a5b00; --amber-bg:#fff3df;
+    --red:#b42318; --red-bg:#feecea; --radius:18px;
+    --shadow:0 14px 36px rgba(11,28,56,.11);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(900px 420px at 85% -80px,rgba(255,122,26,.18),transparent 60%),var(--bg);color:var(--ink);line-height:1.55}
+  .sample-bar{background:#0a1220;color:#ffc857;text-align:center;font-size:.8rem;font-weight:800;letter-spacing:.07em;padding:.6rem 1rem;text-transform:uppercase}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:2.8rem 1.25rem 3.4rem;text-align:center}
+  .brand{font-size:.85rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#ffc39b}
+  h1{font-size:clamp(1.85rem,4.8vw,2.85rem);line-height:1.12;margin:.65rem auto .75rem;max-width:820px;letter-spacing:-.02em}
+  .sub{max-width:680px;margin:0 auto;color:#d3def2;font-size:1.04rem}
+  .benefits{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1.35rem}
+  .benefits span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.36rem .92rem;font-size:.86rem}
+  main{max-width:1060px;margin:-2rem auto 0;padding:0 1rem 3rem}
+  .grid{display:grid;grid-template-columns:1fr 1.08fr;gap:1.1rem;align-items:start}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.45rem;box-shadow:var(--shadow)}
+  .card h2{font-size:1.06rem;margin-bottom:.35rem;color:var(--navy)}
+  .card .hint{color:var(--muted);font-size:.88rem;margin-bottom:.6rem}
+  label{display:block;font-size:.88rem;font-weight:700;margin:1rem 0 .32rem}
+  label small{display:block;font-weight:400;color:var(--muted);font-size:.79rem;margin-top:.12rem}
+  input[type=number],input[type=email]{width:100%;padding:.68rem .82rem;border:1.5px solid var(--line);border-radius:11px;font-size:1rem;color:var(--ink);background:#fff}
+  input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid rgba(255,122,26,.45);outline-offset:2px;border-color:var(--accent)}
+  input[type=range]{width:100%;accent-color:var(--accent);margin-top:.4rem;height:1.6rem}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+  @media(max-width:480px){.row{grid-template-columns:1fr}}
+  .big{font-size:clamp(2.2rem,6vw,3rem);font-weight:850;color:var(--navy);line-height:1.05;letter-spacing:-.03em}
+  .big-label{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.25rem}
+  .stat{display:flex;justify-content:space-between;gap:1rem;padding:.58rem 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .stat b{color:var(--navy);white-space:nowrap;text-align:right}
+  .stat span{color:var(--muted)}
+  .fill-wrap{margin:1rem 0 .2rem}
+  .fill-head{display:flex;justify-content:space-between;font-size:.84rem;font-weight:700;color:var(--navy)}
+  .fill-track{height:14px;background:#e7edf6;border-radius:999px;overflow:hidden;margin-top:.35rem}
+  .fill-bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#ffb347);border-radius:999px;transition:width .35s ease}
+  .chart{margin-top:1.15rem}
+  .chart h3,.sens h3{font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+  .bar-row{display:grid;grid-template-columns:104px 1fr 92px;gap:.6rem;align-items:center;margin:.45rem 0;font-size:.86rem}
+  .bar-track{height:18px;background:#e7edf6;border-radius:6px;overflow:hidden}
+  .bar{height:100%;width:0;background:#8fb3e8;transition:width .35s ease}
+  .bar.base{background:var(--accent)} .bar.neg{background:var(--red)}
+  .bar-val{font-weight:800;color:var(--navy);text-align:right;white-space:nowrap}
+  .verdict{margin-top:1.05rem;border-radius:13px;padding:.95rem 1rem;font-size:.96rem;background:var(--green-bg);border:1px solid #a9dfc6}
+  .verdict.warn{background:var(--amber-bg);border-color:#f0d3a0}
+  .verdict.bad{background:var(--red-bg);border-color:#f3b8b2}
+  .cta{display:block;text-align:center;background:var(--accent);color:#fff;font-weight:850;font-size:1.05rem;text-decoration:none;border-radius:999px;padding:1rem 1.5rem;margin-top:1.2rem}
+  .cta:hover{background:var(--accent-d)}
+  .cta-note{text-align:center;color:var(--muted);font-size:.83rem;margin-top:.55rem}
+  .actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.1rem}
+  .btn{appearance:none;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-weight:750;font-size:.9rem;border-radius:999px;padding:.62rem 1rem;cursor:pointer}
+  .btn:hover{border-color:var(--accent);color:var(--accent-d)}
+  .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+  .status{font-size:.87rem;color:var(--muted);margin-top:.6rem;min-height:1.3em}
+  .capture{margin-top:1.15rem;border-top:1px solid var(--line);padding-top:.4rem}
+  .capture-row{display:grid;grid-template-columns:1fr auto;gap:.55rem;margin-top:.5rem}
+  @media(max-width:520px){.capture-row{grid-template-columns:1fr}}
+  .sens{margin-top:1.1rem}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th,td{padding:.52rem .45rem;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-size:.76rem;letter-spacing:.05em;text-transform:uppercase}
+  tr.current td{background:#fff4ea;font-weight:800;color:var(--navy)}
+  .how{margin-top:1.1rem}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step b{color:var(--accent-d)}
+  footer{max-width:1060px;margin:0 auto;padding:1.4rem 1rem 2.6rem;color:var(--muted);font-size:.83rem;text-align:center}
+  @media print{
+    body{background:#fff}.sample-bar,.actions,.capture,.cta,.cta-note,.how{display:none!important}
+    header{background:#fff;color:#000;padding:1rem}.sub,.brand{color:#333}
+    main{margin:0}.card{box-shadow:none;break-inside:avoid}
+    .grid{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="sample-bar">Sample / Example — fictional coach, illustrative numbers only</div>
+
+<header>
+  <div class="brand" id="brandName">Jordan Blake Coaching · Example Brand</div>
+  <h1 id="headline">Will the January cohort pay for itself? Run your numbers.</h1>
+  <p class="sub" id="subheadline">Enter your audience, conversion, price, and payment-plan mix. In 60 seconds you’ll see enrollments, contracted revenue, first-30-days cash, and exactly how many clients you need to break even.</p>
+  <div class="benefits">
+    <span>Your numbers, not hype</span><span>Cash vs. contracted revenue</span><span>Break-even in plain sight</span>
+  </div>
+</header>
+
+<main>
+  <div class="grid">
+    <section class="card" aria-label="Your numbers">
+      <h2>1 · Your numbers</h2>
+      <p class="hint">Defaults are illustrative. Change any number — results update instantly and the share link keeps your inputs.</p>
+
+      <label for="audience">Warm audience you can reach
+        <small>Email list + engaged followers who will actually see the launch</small></label>
+      <input type="number" id="audience" value="2000" min="0" step="50" inputmode="numeric">
+
+      <label for="conv">Expected conversion rate: <span id="convVal">2.0%</span>
+        <small>Share of that audience who enroll. Warm lists often see 1–3%.</small></label>
+      <input type="range" id="conv" value="2" min="0.1" max="10" step="0.1" aria-describedby="convVal">
+
+      <div class="row">
+        <div>
+          <label for="price">Program price ($)</label>
+          <input type="number" id="price" value="3000" min="0" step="100" inputmode="numeric">
+        </div>
+        <div>
+          <label for="capacity">Cohort capacity (seats)</label>
+          <input type="number" id="capacity" value="30" min="1" step="1" inputmode="numeric">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="cost">Launch + delivery cost ($)
+            <small>Ads, tools, contractor, your delivery time valued honestly</small></label>
+          <input type="number" id="cost" value="6000" min="0" step="250" inputmode="numeric">
+        </div>
+        <div>
+          <label for="refund">Refund / churn allowance (%)
+            <small>Kept aside so the math stays honest</small></label>
+          <input type="number" id="refund" value="5" min="0" max="50" step="1" inputmode="numeric">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="payFull">Pay in full (% of clients)
+            <small>The rest choose the payment plan</small></label>
+          <input type="number" id="payFull" value="60" min="0" max="100" step="5" inputmode="numeric">
+        </div>
+        <div>
+          <label for="installments">Payment-plan installments
+            <small>Equal monthly payments; first one lands at enrollment</small></label>
+          <input type="number" id="installments" value="4" min="1" max="24" step="1" inputmode="numeric">
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Your projection">
+      <h2>2 · Your projection (base case)</h2>
+      <div aria-live="polite" aria-atomic="true">
+        <div class="big" id="revNet">$0</div>
+        <div class="big-label">Projected net profit after refund allowance &amp; costs</div>
+      </div>
+
+      <div class="stat"><span>Projected enrollments</span><b id="enroll">0</b></div>
+      <div class="stat"><span>Gross revenue (before refunds)</span><b id="revGross">$0</b></div>
+      <div class="stat"><span>Contracted revenue (after refund allowance)</span><b id="contracted">$0</b></div>
+      <div class="stat"><span>Cash collected in first 30 days</span><b id="cash30">$0</b></div>
+      <div class="stat"><span>First-30-days cash after launch costs</span><b id="cashAfterCost">$0</b></div>
+      <div class="stat"><span>Break-even enrollments</span><b id="breakeven">0</b></div>
+      <div class="stat"><span>Conversion needed to break even</span><b id="beConv">0%</b></div>
+      <div class="stat"><span>Return on launch cost</span><b id="roi">—</b></div>
+
+      <div class="fill-wrap">
+        <div class="fill-head"><span>Cohort fill</span><span id="fillLabel">0 of 0 seats</span></div>
+        <div class="fill-track" role="img" aria-label="Cohort capacity fill indicator"><div class="fill-bar" id="fillBar"></div></div>
+      </div>
+
+      <div class="chart" aria-label="Scenario comparison chart">
+        <h3>Net profit by scenario</h3>
+        <div class="bar-row"><span>Conservative</span><div class="bar-track"><div class="bar" id="barCons"></div></div><span class="bar-val" id="scCons">—</span></div>
+        <div class="bar-row"><span>Base</span><div class="bar-track"><div class="bar base" id="barBase"></div></div><span class="bar-val" id="scBase">—</span></div>
+        <div class="bar-row"><span>Stretch</span><div class="bar-track"><div class="bar" id="barStretch"></div></div><span class="bar-val" id="scStretch">—</span></div>
+        <p class="hint" id="scenarioNote">Conservative = half your conversion · Stretch = 1.5× your conversion. Capacity cap applies to all three.</p>
+      </div>
+
+      <div class="verdict" id="verdict"></div>
+
+      <a class="cta" id="ctaBtn" href="#" rel="noopener">Book a call to sanity-check my numbers →</a>
+      <p class="cta-note" id="ctaNote">Example CTA — in a real build this links to your booking or application page.</p>
+
+      <div class="actions">
+        <button class="btn primary" type="button" id="copyBtn">Copy my results</button>
+        <button class="btn" type="button" id="shareBtn">Copy share link</button>
+        <button class="btn" type="button" id="printBtn">Print / Save PDF</button>
+      </div>
+      <p class="status" id="actionStatus" aria-live="polite"></p>
+
+      <div class="capture">
+        <label for="email">Email me my breakdown
+          <small id="captureHint">Optional. In a real build this sends to the coach’s own form endpoint.</small></label>
+        <div class="capture-row">
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+          <button class="btn primary" type="button" id="emailBtn">Email my breakdown</button>
+        </div>
+        <p class="status" id="captureStatus" aria-live="polite"></p>
+      </div>
+
+      <div class="sens">
+        <h3>Sensitivity — what conversion does to the result</h3>
+        <table>
+          <thead><tr><th>Conversion</th><th>Enrollments</th><th>Net profit</th><th>Cash in 30 days</th></tr></thead>
+          <tbody id="sensBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section class="card how" aria-label="How it works">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><b>Step 1 —</b> Prospects enter their own audience, conversion, price, and payment-plan mix. No email required to see the result.</div>
+      <div class="step"><b>Step 2 —</b> They see enrollments, contracted revenue, first-30-days cash, and break-even instantly — including a conservative case, so the math feels trustworthy.</div>
+      <div class="step"><b>Step 3 —</b> Qualified prospects click through to your booking/application link already believing the numbers can work, and can copy, print, or share their exact scenario.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Sample / example page.</strong> “Jordan Blake Coaching” is fictional and shown only to demonstrate the calculator format. No client results are claimed.</p>
+  <p style="margin-top:.5rem">Disclaimer: This calculator produces estimates from numbers you enter. It is an educational planning tool, not a guarantee or prediction of enrollments, revenue, cash collection, or return on investment. Actual results depend on your offer, audience, pricing, payment collection, and execution.</p>
+</footer>
+
+<script>
+/* ============================================================
+   CONFIG — personalize per buyer here (under 10 minutes).
+   Edit only this block: brand, headline, CTA, accent, and the
+   buyer's own form endpoint (Formspree / Tally / ConvertKit).
+   Leave formEndpoint empty ("") and the email button honestly
+   becomes "Copy my breakdown" instead of pretending to send.
+   ============================================================ */
+var CONFIG = {
+  brandName: "Jordan Blake Coaching · Example Brand",
+  headline: "Will the January cohort pay for itself? Run your numbers.",
+  subheadline: "Enter your audience, conversion, price, and payment-plan mix. In 60 seconds you’ll see enrollments, contracted revenue, first-30-days cash, and exactly how many clients you need to break even.",
+  ctaText: "Book a call to sanity-check my numbers →",
+  ctaUrl: "#",
+  accentColor: "#ff7a1a",
+  formEndpoint: ""
+};
+
+// === PURE MATH START (single source of truth; Node-QC extractable) ===
+function computeScenario(input, convMultiplier) {
+  var audience = Math.max(0, +input.audience || 0);
+  var conv = Math.max(0, (+input.conv || 0) * (convMultiplier == null ? 1 : convMultiplier));
+  var price = Math.max(0, +input.price || 0);
+  var capacity = Math.max(1, Math.floor(+input.capacity || 1));
+  var cost = Math.max(0, +input.cost || 0);
+  var refund = Math.min(50, Math.max(0, +input.refund || 0));
+  var payFull = Math.min(100, Math.max(0, +input.payFull || 0));
+  var installments = Math.max(1, Math.floor(+input.installments || 1));
+
+  var rawEnroll = audience * (conv / 100);
+  var enroll = Math.min(rawEnroll, capacity);
+  var gross = enroll * price;
+  var contracted = gross * (1 - refund / 100);
+  var net = contracted - cost;
+  var cashFactor = (payFull / 100) + ((100 - payFull) / 100) / installments;
+  var cash30 = contracted * cashFactor;
+  var netPerClient = price * (1 - refund / 100);
+  var breakeven = netPerClient > 0 ? Math.ceil(cost / netPerClient) : 0;
+
+  return {
+    conv: conv, rawEnroll: rawEnroll, enroll: enroll, capped: rawEnroll > capacity,
+    capacity: capacity, fillPct: capacity > 0 ? (enroll / capacity) * 100 : 0,
+    gross: gross, contracted: contracted, net: net,
+    cashFactor: cashFactor, cash30: cash30, cashAfterCost: cash30 - cost,
+    breakeven: breakeven,
+    beConv: audience > 0 && price > 0 ? (breakeven / audience) * 100 : null,
+    roi: cost > 0 ? (net / cost) * 100 : null
+  };
+}
+// === PURE MATH END ===
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt$ = function (n) {
+    return (n < 0 ? "-$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-US");
+  };
+  var fmtN = function (n) { return Math.round(n).toLocaleString("en-US"); };
+  var fields = ["audience", "conv", "price", "capacity", "cost", "refund", "payFull", "installments"];
+  var paramMap = { audience: "a", conv: "c", price: "p", capacity: "cap", cost: "cost", refund: "r", payFull: "full", installments: "inst" };
+
+  // Apply CONFIG
+  document.documentElement.style.setProperty("--accent", CONFIG.accentColor);
+  $("brandName").textContent = CONFIG.brandName;
+  $("headline").textContent = CONFIG.headline;
+  $("subheadline").textContent = CONFIG.subheadline;
+  var cta = $("ctaBtn");
+  cta.textContent = CONFIG.ctaText;
+  cta.href = CONFIG.ctaUrl || "#";
+  if (!CONFIG.ctaUrl || CONFIG.ctaUrl === "#") {
+    cta.addEventListener("click", function (e) { e.preventDefault(); });
+  }
+  if (!CONFIG.formEndpoint) {
+    $("emailBtn").textContent = "Copy my breakdown";
+    $("captureHint").textContent = "No form endpoint is connected on this sample, so this copies your breakdown instead of sending email. In a real build we connect your own Formspree, Tally, or ConvertKit endpoint.";
+  }
+
+  // Restore inputs from share-link query params
+  try {
+    var params = new URLSearchParams(window.location.search);
+    fields.forEach(function (id) {
+      var v = params.get(paramMap[id]);
+      if (v !== null && v !== "" && isFinite(+v)) $(id).value = v;
+    });
+  } catch (e) { /* file:// or old browser: defaults stay */ }
+
+  function readInput() {
+    var input = {};
+    fields.forEach(function (id) { input[id] = parseFloat($(id).value) || 0; });
+    return input;
+  }
+
+  function shareUrl(input) {
+    var qs = fields.map(function (id) { return paramMap[id] + "=" + encodeURIComponent(input[id]); }).join("&");
+    return window.location.origin + window.location.pathname + "?" + qs;
+  }
+
+  function resultsText(input, base) {
+    return [
+      "Enrollment ROI Calculator — my numbers (estimate, not a guarantee)",
+      "Audience: " + fmtN(input.audience) + " · Conversion: " + (+input.conv).toFixed(1) + "% · Price: " + fmt$(input.price) + " · Capacity: " + fmtN(input.capacity),
+      "Payment mix: " + fmtN(input.payFull) + "% pay in full, rest over " + fmtN(input.installments) + " installments · Refund allowance: " + fmtN(input.refund) + "% · Launch cost: " + fmt$(input.cost),
+      "Projected enrollments: " + fmtN(base.enroll) + (base.capped ? " (capacity cap)" : ""),
+      "Gross revenue: " + fmt$(base.gross),
+      "Contracted revenue (after refund allowance): " + fmt$(base.contracted),
+      "Cash collected in first 30 days: " + fmt$(base.cash30),
+      "Projected net profit: " + fmt$(base.net),
+      "Break-even: " + fmtN(base.breakeven) + " clients" + (base.beConv !== null ? " (" + base.beConv.toFixed(2) + "% conversion)" : ""),
+      "Share link with these inputs: " + shareUrl(input)
+    ].join("\n");
+  }
+
+  function copyText(text, statusEl, okMsg) {
+    function done() { statusEl.textContent = okMsg; }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (e) { statusEl.textContent = "Copy failed — select and copy manually."; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+
+  var current = null;
+
+  function calc() {
+    var input = readInput();
+    $("convVal").textContent = (+input.conv).toFixed(1) + "%";
+
+    var base = computeScenario(input, 1);
+    var cons = computeScenario(input, 0.5);
+    var stretch = computeScenario(input, 1.5);
+    current = { input: input, base: base };
+
+    $("revNet").textContent = fmt$(base.net);
+    $("enroll").textContent = fmtN(base.enroll) + (base.capped ? " (capacity cap)" : "");
+    $("revGross").textContent = fmt$(base.gross);
+    $("contracted").textContent = fmt$(base.contracted);
+    $("cash30").textContent = fmt$(base.cash30);
+    $("cashAfterCost").textContent = fmt$(base.cashAfterCost);
+    $("breakeven").textContent = input.price > 0 ? fmtN(base.breakeven) + " clients" : "—";
+    $("beConv").textContent = base.beConv !== null ? base.beConv.toFixed(2) + "% of your audience" : "—";
+    $("roi").textContent = base.roi !== null ? (base.roi >= 0 ? "+" : "") + Math.round(base.roi) + "%" : "—";
+
+    $("fillBar").style.width = Math.min(100, base.fillPct) + "%";
+    $("fillLabel").textContent = fmtN(base.enroll) + " of " + fmtN(base.capacity) + " seats (" + Math.round(base.fillPct) + "%)";
+
+    var maxAbs = Math.max(Math.abs(cons.net), Math.abs(base.net), Math.abs(stretch.net), 1);
+    [["barCons", cons], ["barBase", base], ["barStretch", stretch]].forEach(function (pair) {
+      var el = $(pair[0]);
+      el.style.width = Math.max(2, Math.abs(pair[1].net) / maxAbs * 100) + "%";
+      el.classList.toggle("neg", pair[1].net < 0);
+    });
+    $("scCons").textContent = fmt$(cons.net);
+    $("scBase").textContent = fmt$(base.net);
+    $("scStretch").textContent = fmt$(stretch.net);
+
+    var rows = [0.5, 1, 1.5, 2].map(function (m) {
+      var s = computeScenario(input, m);
+      return "<tr" + (m === 1 ? " class=\"current\"" : "") + "><td>" +
+        s.conv.toFixed(2).replace(/0$/, "") + "% (" + m + "×)</td><td>" + fmtN(s.enroll) +
+        (s.capped ? " cap" : "") + "</td><td>" + fmt$(s.net) + "</td><td>" + fmt$(s.cash30) + "</td></tr>";
+    }).join("");
+    $("sensBody").innerHTML = rows;
+
+    var v = $("verdict");
+    if (input.price <= 0 || input.audience <= 0) {
+      v.className = "verdict warn";
+      v.textContent = "Enter your audience size and program price to see whether the math works.";
+    } else if (base.net > 0 && cons.net > 0) {
+      v.className = "verdict";
+      v.textContent = "The math works even in the conservative case — you break even at " + fmtN(base.breakeven) +
+        " clients, collect " + fmt$(base.cash30) + " in the first 30 days, and half your expected conversion still clears it." +
+        (base.capped ? " You are also hitting your capacity cap: a waitlist or a price increase is worth testing." : " That is a launch worth running.");
+    } else if (base.net > 0) {
+      v.className = "verdict warn";
+      v.textContent = "Base case clears break-even (" + fmtN(base.breakeven) + " clients) with " + fmt$(base.cash30) +
+        " collected in 30 days, but the conservative case does not. Your lever is conversion: warm the audience before cart-open, or lower launch cost.";
+    } else {
+      v.className = "verdict bad";
+      v.textContent = "At these inputs the launch does not break even — you need " + fmtN(base.breakeven) + " clients" +
+        (base.beConv !== null ? " (" + base.beConv.toFixed(2) + "% conversion)" : "") +
+        ". Grow the warm audience, raise price, or cut launch cost before you commit.";
+    }
+
+    try { window.history.replaceState(null, "", shareUrl(input)); } catch (e) { /* file:// */ }
+  }
+
+  fields.forEach(function (id) { $(id).addEventListener("input", calc); });
+
+  $("copyBtn").addEventListener("click", function () {
+    if (current) copyText(resultsText(current.input, current.base), $("actionStatus"), "Results copied — paste them anywhere.");
+  });
+  $("shareBtn").addEventListener("click", function () {
+    if (current) copyText(shareUrl(current.input), $("actionStatus"), "Share link copied — it opens with these exact inputs.");
+  });
+  $("printBtn").addEventListener("click", function () { window.print(); });
+
+  $("emailBtn").addEventListener("click", function () {
+    if (!current) return;
+    var status = $("captureStatus");
+    var breakdown = resultsText(current.input, current.base);
+    if (!CONFIG.formEndpoint) {
+      copyText(breakdown, status, "No form endpoint connected on this sample — breakdown copied instead, nothing was emailed.");
+      return;
+    }
+    var email = $("email").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      status.textContent = "Enter a valid email address first.";
+      return;
+    }
+    status.textContent = "Sending…";
+    fetch(CONFIG.formEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ email: email, breakdown: breakdown, inputs: current.input, source: "enrollment-roi-calculator" })
+    }).then(function (res) {
+      status.textContent = res.ok
+        ? "Sent — check your inbox for your breakdown."
+        : "The form endpoint returned an error (" + res.status + "). Your breakdown was not sent; use Copy my results instead.";
+    }).catch(function () {
+      status.textContent = "Could not reach the form endpoint. Your breakdown was not sent; use Copy my results instead.";
+    });
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>
